@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Khat Society — Art, post &amp; things worth keeping</title>
+<meta name="description" content="An artist-run studio, shop and letter-writing club in Calcutta. Original work for the wall. Letters for the people you keep.">
+<meta name="theme-color" content="#5E1F2D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Tiro+Devanagari+Hindi&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237A2632' stroke='%23C8963E' stroke-width='2'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' fill='%23E2BE7A'%3E%E0%A4%95%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__flap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 50,100 100,0"/></svg></div>
+  <div class="loader__inner">
+    <div class="loader__seal">
+      <svg class="loader__ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/></svg>
+      <div class="seal seal--xl"><span>क</span></div>
+    </div>
+    <div class="loader__meta">
+      <span class="mono">Reg. Post</span>
+      <span class="mono loader__count" id="loaderCount">000</span>
+      <span class="mono">Calcutta</span>
+    </div>
+    <p class="loader__line"><em>Sealing your letter…</em></p>
+  </div>
+</div>
+
+<!-- ============ HEADER + MENU ============ -->
+<header class="top" id="top-bar">
+  <a href="#hero" class="top__brand" data-nav aria-label="The Khat Society, back to top">
+    <span class="seal seal--sm"><span>क</span></span>
+    <span class="top__word">The Khat Society</span>
+  </a>
+  <button class="top__menu" id="menuBtn" aria-expanded="false" aria-controls="menu">
+    <span class="mono top__menu-label">Menu</span>
+    <span class="top__menu-lines" aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>
+
+<nav class="menu" id="menu" aria-label="Site" aria-hidden="true">
+  <img class="menu__band" src="assets/jali-band.jpg" alt="">
+  <div class="menu__inner">
+    <ol class="menu__list">
+      <li><a href="#hero" data-nav><span class="mono">01</span><span class="menu__t">The letter</span></a></li>
+      <li><a href="#note" data-nav><span class="mono">02</span><span class="menu__t">From Kirti</span></a></li>
+      <li><a href="#gallery" data-nav><span class="mono">03</span><span class="menu__t">The gallery</span></a></li>
+      <li><a href="#shop" data-nav><span class="mono">04</span><span class="menu__t">Shop &amp; the Club</span></a></li>
+      <li><a href="#how" data-nav><span class="mono">05</span><span class="menu__t">How it works</span></a></li>
+      <li><a href="#faq" data-nav><span class="mono">06</span><span class="menu__t">Shipping &amp; FAQ</span></a></li>
+      <li><a href="#registry" data-nav><span class="mono">07</span><span class="menu__t">Join the Registry</span></a></li>
+    </ol>
+    <aside class="menu__aside">
+      <div class="menu__def"><span class="deva">ख़त</span> <em>khat (n.)</em> — a letter, by hand.</div>
+      <p class="mono">Painted, penned &amp; posted by hand<br>from Calcutta</p>
+      <img class="menu__postmark" src="assets/postmark-calcutta.jpg" alt="">
+    </aside>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="hero" data-theme="paper">
+  <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <img class="hero__corner hero__corner--tl" src="assets/corner-paisley.jpg" alt="">
+  <img class="hero__corner hero__corner--br" src="assets/corner-paisley.jpg" alt="">
+  <div class="hero__copy">
+    <p class="eyebrow hero__eyebrow"><span class="dot"></span>Art, post and things worth keeping</p>
+    <h1 class="hero__title" data-split>
+      <span class="line">Art you can hold.</span>
+      <span class="line line--it">Letters that arrive.</span>
+    </h1>
+    <p class="hero__lede">Kirti Dhanai paints, writes and wax-seals from Calcutta. Original work for the wall. Letters for the people you keep.</p>
+    <div class="hero__ctas">
+      <a class="btn" href="#shop" data-nav>See the shop</a>
+      <a class="btn btn--ghost" href="#registry" data-nav>Send a letter</a>
+    </div>
+  </div>
+  <div class="hero__cue mono" aria-hidden="true"><span>Scroll to break the seal</span><i></i></div>
+  <div class="hero__stamp mono" aria-hidden="true">No. 01 · Edition 2026</div>
+</section>
+
+<!-- ============ 2. FOUNDER'S NOTE ============ -->
+<section class="note" id="note" data-theme="paper">
+  <div class="note__pin">
+    <div class="note__def">
+      <p class="eyebrow">02 — Words for khat</p>
+      <div class="note__word"><span class="deva">ख़त</span></div>
+      <p class="note__trans"><em>khat</em> <span>(n.)</span></p>
+      <p class="note__mean">a letter, by hand.</p>
+    </div>
+
+    <div class="letter" id="letter">
+      <div class="letter__panel letter__panel--top">
+        <div class="letter__face">
+          <p class="eyebrow">From Kirti</p>
+          <blockquote class="letter__quote">“The world moved fast, we stopped sending anything intentional.”</blockquote>
+        </div>
+        <div class="letter__back"><p class="letter__addr"><em>For you —</em><span class="mono">from the desk, Calcutta</span></p></div>
+      </div>
+      <div class="letter__panel letter__panel--mid">
+        <div class="letter__face">
+          <p class="letter__body" data-ink>Big news still arrives as a text. A pregnancy. A first step. A letter from Calcutta still has weight. That is the work.</p>
+        </div>
+      </div>
+      <div class="letter__panel letter__panel--bot">
+        <div class="letter__face">
+          <p class="letter__body letter__body--sm" data-ink>I paint, write and wax-seal at one desk. Original work for the wall. Letters for the people you keep.</p>
+          <p class="letter__sign">Kirti Dhanai</p>
+          <p class="mono letter__role">— Atelier Founder, Calcutta</p>
+        </div>
+        <div class="letter__back"></div>
+      </div>
+      <div class="letter__seal seal seal--md"><span>क</span></div>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <article class="pillar">
+      <p class="mono pillar__n">Pillar i</p>
+      <h3>Made by hand</h3>
+      <p>Painted, carved, written and sealed at one desk. Visible craft is the proof.</p>
+    </article>
+    <article class="pillar">
+      <p class="mono pillar__n">Pillar ii</p>
+      <h3>The art of the letter</h3>
+      <p>Nib, ink, wax seal and stamp — every piece made to be posted. Crafted, never generic.</p>
+    </article>
+    <article class="pillar">
+      <p class="mono pillar__n">Pillar iii</p>
+      <h3>Worth keeping</h3>
+      <p>Heirloom over trend. Everything should feel like it belongs in a drawer for decades.</p>
+    </article>
+  </div>
+</section>
+
+<img class="band" src="assets/jali-band.jpg" alt="">
+
+<!-- ============ 3. GALLERY + INVITES ============ -->
+<section class="gallery" id="gallery" data-theme="maroon">
+  <div class="gallery__bg" aria-hidden="true"></div>
+  <div class="gallery__pin">
+    <div class="gallery__head">
+      <p class="eyebrow eyebrow--gold">03 — Atelier gallery</p>
+      <h2>Still life, warm light,<br><em>real things.</em></h2>
+    </div>
+    <div class="gallery__track" id="galleryTrack">
+      <figure class="frame"><div class="frame__mat"><div class="frame__win"><img src="assets/print-letter-still-life.jpg" alt="A wax-sealed letter beside a brass ink pot on maroon velvet"></div></div><figcaption><span>From the desk</span><span class="mono">Wax-sealed letter</span></figcaption></figure>
+      <figure class="frame frame--tall"><div class="frame__mat"><div class="frame__win"><img src="assets/print-one-buta.jpg" alt="A single paisley buta printed in gold and maroon on silk"></div></div><figcaption><span>Calcutta Winter Flora</span><span class="mono">Art print</span></figcaption></figure>
+      <figure class="frame"><div class="frame__mat"><div class="frame__win"><img src="assets/elite-jharokha-letter.jpg" alt="A carved sandstone jharokha window holding a sealed letter and a pen"></div></div><figcaption><span>The jharokha letter</span><span class="mono">Original</span></figcaption></figure>
+      <figure class="frame frame--sq"><div class="frame__mat frame__mat--chitthi"><div class="frame__win"><img src="assets/chitthi-mili-postbox.jpg" alt="Poster reading Chitthi mili? above an Indian post box"></div></div><figcaption><span>Chitthi mili?</span><span class="mono">Poster</span></figcaption></figure>
+      <figure class="frame frame--tall"><div class="frame__mat"><div class="frame__win"><img src="assets/textile-bagru.jpg" alt="Bagru block-printed cotton with paisley and floral buti"></div></div><figcaption><span>Bagru block print</span><span class="mono">Textile study</span></figcaption></figure>
+      <figure class="frame frame--sq"><div class="frame__mat"><div class="frame__win"><img src="assets/lotus-medallion.jpg" alt="A lotus medallion stamped in maroon and gold"></div></div><figcaption><span>Lotus medallion</span><span class="mono">Seal study</span></figcaption></figure>
+
+      <article class="invites" id="invites">
+        <div class="invites__door">
+          <img src="assets/haveli-door.jpg" alt="Painted haveli doors standing half open">
+        </div>
+        <div class="invites__copy">
+          <p class="eyebrow eyebrow--gold">Invites</p>
+          <h3>Invitation suites</h3>
+          <p class="mono invites__sub">Wedding &amp; custom, written by hand</p>
+          <p>Wedding and custom invitation suites, written, stamped and sealed at the desk. They open to the Registry first.</p>
+          <a class="btn btn--gold" href="#registry" data-nav>Ask for a suite</a>
+        </div>
+      </article>
+    </div>
+    <div class="gallery__progress" aria-hidden="true"><i id="galleryBar"></i></div>
+  </div>
+</section>
+
+<img class="band" src="assets/band-mehndi.jpg" alt="">
+
+<!-- ============ 4. SHOP + CLUB ============ -->
+<section class="shop" id="shop" data-theme="paper">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">04 — What leaves the desk</p>
+      <h2 data-split-words>Things worth keeping, <em>made to be posted.</em></h2>
+    </div>
+
+    <div class="goods">
+      <a class="good" href="#registry" data-nav data-tilt>
+        <div class="good__img"><img src="assets/elite-jharokha-letter.jpg" alt=""></div>
+        <div class="good__meta"><h3>Originals</h3><span class="mono">One of one</span></div>
+        <p>Paintings from the desk, for the wall. When one goes, it is gone.</p>
+      </a>
+      <a class="good" href="#registry" data-nav data-tilt>
+        <div class="good__img"><img src="assets/print-one-buta.jpg" alt=""></div>
+        <div class="good__meta"><h3>Art prints</h3><span class="mono">Small editions</span></div>
+        <p>Numbered prints on heavy cotton-rag, signed at the desk.</p>
+      </a>
+      <a class="good" href="#registry" data-nav data-tilt>
+        <div class="good__img"><img src="assets/print-letter-still-life.jpg" alt=""></div>
+        <div class="good__meta"><h3>Letters</h3><span class="mono">Written for you</span></div>
+        <p>Your words, set in ink and wax-sealed. For the people you keep.</p>
+      </a>
+      <a class="good" href="#invites" data-nav data-tilt>
+        <div class="good__img"><img src="assets/haveli-door.jpg" alt=""></div>
+        <div class="good__meta"><h3>Invitation suites</h3><span class="mono">By request</span></div>
+        <p>Wedding and custom suites, written, stamped and sealed by hand.</p>
+      </a>
+    </div>
+
+    <div class="club" id="club">
+      <div class="club__intro">
+        <p class="eyebrow">The Snail Mail Club</p>
+        <h2>A letter every month, <em>from the desk.</em></h2>
+        <p>Subscribers receive an original wax-sealed parcel monthly — hand-carved botanical lino prints, heavy cotton postcards, artisanal stickers and letter sheets, dispatched from our desk.</p>
+        <ul class="club__list">
+          <li>Hand-carved botanical lino print</li>
+          <li>Heavy cotton-rag postcards</li>
+          <li>Wax-sealed letter sheet, hand-addressed</li>
+        </ul>
+      </div>
+
+      <!-- NOTE: plan names, contents and prices are placeholders until the studio confirms them. -->
+      <div class="plans">
+        <article class="stamp">
+          <div class="stamp__in">
+            <p class="mono stamp__k">Plan i</p>
+            <h3>The Postcard</h3>
+            <p class="stamp__price"><span class="mono">₹</span>650<span class="mono"> / month</span></p>
+            <ul>
+              <li>One heavy cotton-rag postcard</li>
+              <li>A letter sheet, hand-addressed</li>
+              <li>Wax-sealed, ordinary post</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="#registry" data-nav>Hold my place</a>
+          </div>
+        </article>
+        <article class="stamp stamp--feature">
+          <div class="stamp__in">
+            <p class="mono stamp__k">Plan ii · The Club</p>
+            <h3>The Parcel</h3>
+            <p class="stamp__price"><span class="mono">₹</span>1,450<span class="mono"> / month</span></p>
+            <ul>
+              <li>Hand-carved botanical lino print</li>
+              <li>Cotton-rag postcards &amp; stickers</li>
+              <li>Wax-sealed letter, registered post</li>
+            </ul>
+            <a class="btn btn--gold btn--block" href="#registry" data-nav>Hold my place</a>
+          </div>
+        </article>
+        <article class="stamp">
+          <div class="stamp__in">
+            <p class="mono stamp__k">Plan iii</p>
+            <h3>The Patron</h3>
+            <p class="stamp__price"><span class="mono">₹</span>3,900<span class="mono"> / month</span></p>
+            <ul>
+              <li>Everything in the Parcel</li>
+              <li>An original, every season</li>
+              <li>The Date-keeper, for your dates</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="#registry" data-nav>Hold my place</a>
+          </div>
+        </article>
+      </div>
+      <p class="mono club__note">Plans open to the Registry first.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. HOW IT WORKS ============ -->
+<section class="how" id="how" data-theme="paper">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="eyebrow">05 — How it works</p>
+      <h2>From the desk <em>to your door.</em></h2>
+    </div>
+    <div class="how__stage">
+      <svg class="how__path" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+        <path id="howPath" d="M28,268 C220,268 250,28 456,28 S760,278 883,278 S1120,200 1190,40"/>
+        <path id="howPathTrace" class="how__trace" d="M28,268 C220,268 250,28 456,28 S760,278 883,278 S1120,200 1190,40"/>
+      </svg>
+      <div class="how__envelope" id="howEnv" aria-hidden="true">
+        <svg viewBox="0 0 60 40"><rect x="1" y="1" width="58" height="38" fill="#F4ECDD" stroke="#5E1F2D" stroke-width="2"/><path d="M1 1 L30 24 L59 1" fill="none" stroke="#5E1F2D" stroke-width="2"/><circle cx="30" cy="24" r="6" fill="#7A2632"/></svg>
+      </div>
+      <img class="how__lotus" src="assets/lotus-medallion.jpg" alt="">
+      <ol class="how__steps">
+        <li class="step">
+          <span class="step__n">1</span>
+          <h3>Choose an occasion or subscribe</h3>
+          <p>Pick a one-time gift or join the monthly Snail Mail Club.</p>
+        </li>
+        <li class="step">
+          <span class="step__n">2</span>
+          <h3>We write it by hand</h3>
+          <p>Your words are set in ink at the desk in Calcutta.</p>
+        </li>
+        <li class="step">
+          <span class="step__n">3</span>
+          <h3>It arrives, wax-sealed</h3>
+          <p>Registered post, hand-addressed, ten to fourteen days.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. FAQ ============ -->
+<section class="faq" id="faq" data-theme="paper">
+  <div class="wrap faq__grid">
+    <div class="faq__side">
+      <p class="eyebrow">06 — Shipping &amp; FAQ</p>
+      <h2>Ten to fourteen days. <em>We write when it lands.</em></h2>
+      <img class="faq__postmark" id="postmark" src="assets/postmark-calcutta.jpg" alt="Calcutta postmark">
+    </div>
+    <div class="faq__list">
+      <details class="q" open>
+        <summary><span class="mono q__n">01</span><span class="q__t">Will the recipient know who sent the art parcel?</span><span class="q__x" aria-hidden="true"></span></summary>
+        <div class="q__a"><p>Yes. Every parcel carries a wax-sealed sender card, hand-addressed at the desk.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="mono q__n">02</span><span class="q__t">How long does the post take?</span><span class="q__x" aria-hidden="true"></span></summary>
+        <div class="q__a"><p>Ten to fourteen days within India; three weeks or so overseas. We write when it lands.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="mono q__n">03</span><span class="q__t">Can I keep a date for next year?</span><span class="q__x" aria-hidden="true"></span></summary>
+        <div class="q__a"><p>The Date-keeper holds birthdays and anniversaries and writes to you a month before.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="mono q__n">04</span><span class="q__t">Do you ship outside India?</span><span class="q__x" aria-hidden="true"></span></summary>
+        <div class="q__a"><p>Yes, by registered post. Overseas parcels take about three weeks.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="mono q__n">05</span><span class="q__t">When do invitation suites and new plans open?</span><span class="q__x" aria-hidden="true"></span></summary>
+        <div class="q__a"><p>They open to the Registry first. Leave your address below and we will write before anyone else hears.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. REGISTRY (WISHLIST) ============ -->
+<section class="registry" id="registry" data-theme="maroon">
+  <img class="band band--flush" src="assets/band-mehndi.jpg" alt="">
+  <div class="registry__inner">
+    <div class="registry__card" id="regCard">
+      <div class="registry__front">
+        <div class="seal seal--lg registry__seal"><span>क</span></div>
+        <p class="eyebrow eyebrow--gold">07 — The Registry</p>
+        <h2>Join the Registry</h2>
+        <p class="registry__lede">Receive drop notifications and exclusive print releases straight to your email box. Plans and invitation suites open here first.</p>
+        <form class="field" id="regForm" novalidate>
+          <label class="sr" for="regEmail">Your email address</label>
+          <input id="regEmail" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+          <button type="submit" class="mono">Join</button>
+        </form>
+        <p class="registry__err mono" id="regErr" role="alert"></p>
+      </div>
+      <div class="registry__done" id="regDone" aria-live="polite">
+        <div class="env3d">
+          <div class="env3d__back"></div>
+          <div class="env3d__paper"><span class="deva">ख़त</span><em>You are on the Registry.</em></div>
+          <div class="env3d__front"></div>
+          <div class="env3d__flap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 50,100 100,0"/></svg></div>
+          <div class="env3d__seal seal seal--md"><span>क</span></div>
+        </div>
+        <h3>Sealed. <em>We write when it lands.</em></h3>
+        <p class="mono" id="regAddr"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 8. FOOTER ============ -->
+<footer class="foot" id="footer" data-theme="maroon">
+  <div class="foot__statement">
+    <p class="eyebrow eyebrow--gold">Ending, as every letter does</p>
+    <p class="foot__big" data-split-chars>Things worth keeping.</p>
+    <p class="foot__yours"><em>Yours, by hand —</em> <span class="deva">ख़त</span></p>
+  </div>
+  <div class="foot__grid">
+    <div class="foot__brand">
+      <div class="foot__lockup"><span class="deva">क</span><span class="foot__rule"></span><span><b>The Khat Society</b><em>Art, post &amp; things worth keeping</em></span></div>
+      <p>An artist-run community and shop in Calcutta. Original work. Letters sent by hand.</p>
+    </div>
+    <div>
+      <p class="mono foot__h">Explore</p>
+      <a href="#club" data-nav>Snail Mail Club</a>
+      <a href="#shop" data-nav>Shop</a>
+      <a href="#note" data-nav>Kirti’s story</a>
+      <a href="#gallery" data-nav>Past drops</a>
+    </div>
+    <div>
+      <p class="mono foot__h">Support</p>
+      <a href="#faq" data-nav>Shipping &amp; FAQ</a>
+      <a href="#faq" data-nav>Returns &amp; refunds</a>
+      <a href="#faq" data-nav>Privacy policy</a>
+    </div>
+  </div>
+  <div class="foot__base mono">
+    <span>© 2026 The Khat Society</span>
+    <span>Handcrafted with deep devotion in Calcutta, India</span>
+  </div>
+  <img class="foot__band" src="assets/jali-band.jpg" alt="">
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
