@@ -209,14 +209,27 @@ function setupMenu() {
   }));
 }
 
+// The header takes the colour of whatever section sits directly beneath it. Probing the
+// page under the bar (rather than precomputing trigger positions) stays exact through
+// pinned sections and horizontal scroll.
 function setupHeaderTheme() {
   const bar = $('#top-bar');
-  $$('[data-theme="maroon"]').forEach((sec) => {
-    ScrollTrigger.create({
-      trigger: sec, start: 'top 40px', end: 'bottom 40px',
-      onToggle: (self) => bar.classList.toggle('on-maroon', self.isActive),
-    });
-  });
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const y = bar.offsetHeight + 2;
+    const x = window.innerWidth / 2;
+    const prev = bar.style.visibility;
+    bar.style.visibility = 'hidden'; // let the probe see through the bar itself
+    const hit = document.elementsFromPoint(x, y).map((el) => el.closest('[data-theme]')).find(Boolean);
+    bar.style.visibility = prev;
+    if (hit) bar.classList.toggle('on-maroon', hit.dataset.theme === 'maroon');
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  ScrollTrigger.addEventListener('refresh', queue);
+  update();
 }
 
 /* ---------------------------------------------------------

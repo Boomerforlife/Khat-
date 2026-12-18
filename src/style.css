@@ -114,24 +114,28 @@ p{margin:0}
 /* ==========================================================
    HEADER + MENU
    ========================================================== */
+/* The header is its own strip of paper: a solid cotton-rag bar with a hairline rule,
+   so nothing scrolling beneath can run into the mark. Over maroon sections it turns
+   maroon with a brass hairline (JS reads which section sits under it). */
 .top{
-  position:fixed;z-index:200;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
-  padding:18px var(--pad);pointer-events:none;color:var(--ink);transition:color .3s var(--ease);
+  --top-h:68px;
+  position:fixed;z-index:200;top:0;left:0;right:0;height:var(--top-h);display:flex;justify-content:space-between;align-items:center;
+  padding:0 var(--pad);color:var(--ink);background:var(--paper);border-bottom:1px solid var(--rule);
+  transition:color .35s var(--ease),background-color .35s var(--ease),border-color .35s var(--ease);
 }
-.top>*{pointer-events:auto}
 .top__brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .top__word{font-family:var(--f-display);font-size:21px;font-weight:600}
 .top__menu{
-  display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid currentColor;color:inherit;
-  padding:11px 16px;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease);
+  display:flex;align-items:center;gap:14px;background:transparent;border:1px solid currentColor;color:inherit;
+  padding:10px 16px;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease);
 }
 .top__menu:hover{background:var(--parch)}
 .top__menu-lines{display:flex;flex-direction:column;gap:5px;width:22px}
 .top__menu-lines i{display:block;height:1px;background:currentColor;transition:transform .4s var(--ease)}
-.top.on-maroon{color:var(--paper)}
-.top.on-maroon .top__menu{background:var(--maroon)}
+.top.on-maroon{color:var(--paper);background:var(--maroon);border-bottom-color:rgba(200,150,62,.4)}
+.top.on-maroon .top__menu{border-color:var(--brass)}
 .top.on-maroon .top__menu:hover{background:var(--wax)}
-.top.is-open{color:var(--paper)}
+.top.is-open{color:var(--paper);background:transparent;border-bottom-color:transparent}
 .top.is-open .top__menu{background:var(--maroon);border-color:var(--brass)}
 .top.is-open .top__menu-lines i:first-child{transform:translateY(3px) rotate(45deg)}
 .top.is-open .top__menu-lines i:last-child{transform:translateY(-3px) rotate(-45deg)}
@@ -162,7 +166,7 @@ p{margin:0}
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:var(--paper)}
 .hero__canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero__corner{position:absolute;width:min(24vw,300px);mix-blend-mode:multiply;opacity:.75;pointer-events:none;-webkit-mask:radial-gradient(120% 120% at 0 100%,#000 45%,#0000 72%);mask:radial-gradient(120% 120% at 0 100%,#000 45%,#0000 72%)}
-.hero__corner--tl{left:0;top:0;transform:scaleY(-1)}
+.hero__corner--tl{left:0;top:68px;transform:scaleY(-1)}
 .hero__corner--br{right:0;bottom:0;transform:scaleX(-1)}
 .hero__copy{
   position:absolute;left:var(--pad);bottom:clamp(64px,11vh,120px);max-width:min(720px,48vw);
@@ -229,14 +233,14 @@ p{margin:0}
    ========================================================== */
 .gallery{position:relative;background:var(--maroon);color:var(--paper);overflow:hidden}
 .gallery__bg{position:absolute;inset:0;background:url("/assets/mehndi-paisley.jpg") center/cover;opacity:.22;mix-blend-mode:multiply}
-.gallery__pin{position:relative;height:100vh;padding-top:72px;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vh,48px);overflow:hidden}
+.gallery__pin{position:relative;height:100vh;padding-top:84px;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3.5vh,48px);overflow:hidden}
 .gallery__head{padding:0 var(--pad);display:flex;flex-direction:column;gap:14px}
-.gallery__head h2{color:var(--paper)}
+.gallery__head h2{color:var(--paper);font-size:clamp(34px,min(5vw,7vh),64px)}
 .gallery__head h2 em{color:var(--marigold)}
 .gallery__track{display:flex;align-items:center;gap:clamp(28px,4vw,64px);padding:0 var(--pad);width:max-content;perspective:1600px;transform-style:preserve-3d}
-.frame{margin:0;display:flex;flex-direction:column;gap:14px;flex:none;width:clamp(230px,24vw,340px);transform-style:preserve-3d;will-change:transform}
-.frame--tall{width:clamp(210px,21vw,300px)}
-.frame--sq{width:clamp(240px,25vw,350px)}
+.frame{margin:0;display:flex;flex-direction:column;gap:14px;flex:none;width:clamp(190px,min(24vw,38vh),340px);transform-style:preserve-3d;will-change:transform}
+.frame--tall{width:clamp(170px,min(21vw,32vh),300px)}
+.frame--sq{width:clamp(200px,min(25vw,44vh),350px)}
 .frame__mat{background:var(--paper);padding:10px;border:1px solid var(--brass)}
 .frame__win{overflow:hidden}
 .frame__mat img{width:100%;aspect-ratio:4/5;object-fit:cover;transform:scale(1.15);will-change:transform}
@@ -246,7 +250,7 @@ p{margin:0}
 .frame figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--f-display);font-size:21px;font-weight:600;color:var(--paper)}
 .frame figcaption .mono{color:var(--marigold);font-size:11px}
 
-.invites{flex:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center;width:min(940px,86vw);background:var(--wax-d);border:1px solid var(--brass);padding:26px}
+.invites{flex:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center;width:min(940px,86vw,120vh);background:var(--wax-d);border:1px solid var(--brass);padding:26px}
 .invites__door{position:relative;overflow:hidden;border:1px solid var(--brass);background:var(--paper);padding:8px}
 .invites__door img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 50%;transform:scale(1.5)}
 .invites__copy{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
