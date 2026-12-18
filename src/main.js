@@ -187,17 +187,33 @@ function setupMenu() {
     .from('.menu__list .mono, .menu__aside > *', { opacity: 0, y: 12, duration: 0.4, stagger: 0.03 }, '<+0.1')
     .from('.menu__band', { scaleX: 0, transformOrigin: '0 50%', duration: 0.8, ease: 'expo.out' }, '<');
 
-  function toggle(force) {
+  // Mark the section the reader is in, so the menu shows where they are in the story.
+  const links = $$('.menu__list a');
+  function markCurrent() {
+    let current = links[0];
+    links.forEach((a) => {
+      const sec = $(a.getAttribute('href'));
+      if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.4) current = a;
+    });
+    links.forEach((a) => a.setAttribute('aria-current', String(a === current)));
+  }
+
+  function toggle(force, viaKeyboard = false) {
     open = typeof force === 'boolean' ? force : !open;
     btn.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-hidden', String(!open));
     menu.inert = !open;
     bar.classList.toggle('is-open', open);
     label.textContent = open ? 'Close' : 'Menu';
-    if (open) { lenis && lenis.stop(); tl.timeScale(1).play(); setTimeout(() => $('.menu__list a').focus({ preventScroll: true }), 400); }
+    if (open) markCurrent();
+    if (open) {
+      lenis && lenis.stop(); tl.timeScale(1).play();
+      // keyboard users land on the current section; a mouse click leaves focus on the button
+      if (viaKeyboard) setTimeout(() => ($('.menu__list a[aria-current="true"]') || links[0]).focus({ preventScroll: true }), 400);
+    }
     else { lenis && lenis.start(); tl.timeScale(1.6).reverse(); }
   }
-  btn.addEventListener('click', () => toggle());
+  btn.addEventListener('click', (e) => toggle(undefined, e.detail === 0)); // detail 0 = Enter/Space, not a pointer
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { toggle(false); btn.focus(); } });
 
   $$('[data-nav]').forEach((a) => a.addEventListener('click', (e) => {
