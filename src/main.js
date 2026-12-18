@@ -214,15 +214,25 @@ function setupMenu() {
 // pinned sections and horizontal scroll.
 function setupHeaderTheme() {
   const bar = $('#top-bar');
+  const btn = $('#menuBtn');
+
+  // Past the hero, the mark steps away and only the Menu button stays.
+  ScrollTrigger.create({
+    trigger: '#note', start: 'top 70%',
+    onEnter: () => bar.classList.add('is-past'),
+    onLeaveBack: () => bar.classList.remove('is-past'),
+  });
+
+  // The button takes its ground from whatever sits directly beneath it.
   let queued = false;
   const update = () => {
     queued = false;
-    const y = bar.offsetHeight + 2;
-    const x = window.innerWidth / 2;
-    const prev = bar.style.visibility;
-    bar.style.visibility = 'hidden'; // let the probe see through the bar itself
-    const hit = document.elementsFromPoint(x, y).map((el) => el.closest('[data-theme]')).find(Boolean);
-    bar.style.visibility = prev;
+    const r = btn.getBoundingClientRect();
+    const prev = btn.style.visibility;
+    btn.style.visibility = 'hidden'; // let the probe see through the button itself
+    const hit = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+      .map((el) => el.closest('[data-theme]')).find(Boolean);
+    btn.style.visibility = prev;
     if (hit) bar.classList.toggle('on-maroon', hit.dataset.theme === 'maroon');
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
