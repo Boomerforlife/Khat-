@@ -50,7 +50,7 @@ void main(){
 
 const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
 
-export function createHeatword(canvas, { lines = ['The', 'Khat', 'Society'], align = ['left', 'center', 'right'], bg = '#5E1F2D', cool = '#9C6B6B', font = '"Cormorant Garamond"', weight = 600, reduce = false, insets = () => ({ top: 96, right: 40, bottom: 96, left: 40 }) } = {}) {
+export function createHeatword(canvas, { lines = ['The', 'Khat', 'Society'], align = ['left', 'center', 'right'], valign = 'center', bg = '#5E1F2D', cool = '#9C6B6B', font = '"Cormorant Garamond"', weight = 600, reduce = false, insets = () => ({ top: 96, right: 40, bottom: 96, left: 40 }) } = {}) {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
   if (!gl) return null;
 
@@ -104,7 +104,7 @@ export function createHeatword(canvas, { lines = ['The', 'Khat', 'Society'], ali
     const s = Math.min(sW, sH) * 100;
     const k = s / 100;
     const blockH = (lh * lines.length - lh * gap + desc * 0.65) * k;
-    const y0 = ins.top + (bh - blockH) / 2;
+    const y0 = ins.top + (valign === 'top' ? 0 : (bh - blockH) / 2);
     box = { s, lines: [] };
     [sharpC, softC].forEach((cv) => { cv.width = canvas.width; cv.height = canvas.height; });
     const blur = Math.max(6, s * 0.075) * dpr;

@@ -4,16 +4,16 @@ An animated, scroll-driven redesign of [khatsociety.com](https://khatsociety.com
 
 ## Flow (revision 2)
 
-0. **Loader**: the क is written stroke by stroke (headline, stem, loop, curl, ring), turns into a wax seal, and a hill of colour rises into the hero (after Cycloto's Scroll Gradient Reveal, in WebGL)
-1. **Hero**: *The / Khat / Society* filling the screen as a heat map (after Bencho's Heat Word): the words glow through wax, post-box red, brass and marigold wherever the pointer moves. Scrolling flies the camera through "Khat" (3D page flythrough)
+0. **Loader**: the क is written stroke by stroke (headline, stem, loop, curl, ring), turns into a wax seal, turns over like a coin into the real seal logo, and a hill of colour rises into the hero (after Cycloto's Scroll Gradient Reveal, in WebGL)
+1. **Hero**: *The / Khat / Society* set high and from one left margin, as a heat map (after Bencho's Heat Word): the words glow through wax, post-box red, brass and marigold wherever the pointer moves. A column on the right holds ख़त (khat, n.), a one-line introduction, quick links and the postmark. Scrolling flies the camera through "Khat" (3D page flythrough)
 2. **The letter**: चिट्ठी मिली? written in akshara by akshara on the poster's red, the letters a window onto the jali (text mask), "Art you can hold. Letters that arrive." and two rails moving with the scroll. The whole poster is then posted, genie-style, into a letter slot
 3. **How it works**: back on cotton rag; an envelope travels the post route
 4. **The gallery**: a full-frame grid; any piece opens to full size with its description (after Aceternity's Layout Grid, with GSAP Flip)
 5. **From Kirti**: a frame of stamps (drawn in code from the studio's own art) around her note; the words ink in and the key lines are highlighted as you scroll
 6. **Shop & the Club**: expanding panels; the Snail Mail Club without prices, linking to **plans.html**, where "Hold my place" returns to the Registry
-7. **Shipping & FAQ**: questions beside a turning drum of the work (cylinder carousel)
-8. **Join the Registry**: the title large on the left with the seal, the form on the right; the Join button floods with wax on hover; signing up draws, folds and seals an envelope
-9. **Footer**: a printed poster (after the Strobe Diva footer): seal, edition and barcode, a red sun, the brush क with echoes that follow the pointer, and the wordmark set edge to edge in distressed red, with paisley corners on all four sides
+7. **Join the Registry**: the title large on the left with the seal, the form on the right; the Join button floods with wax on hover; signing up draws, folds and seals an envelope
+8. **Shipping & FAQ**: questions beside a turning drum of the work (cylinder carousel)
+9. **Footer**: a printed poster (after the Strobe Diva footer): the closing line "Things worth keeping.", the links either side, a red sun with the brush क centred in it, both setting behind the ink band, and KHAT SOCIETY set edge to edge in distressed red, with paisley corners on all four sides
 
 Navigation lives behind the **Menu** button only.
 
@@ -37,5 +37,5 @@ Motion follows the viewer's **Reduce Motion** setting: with it on there is no lo
 
 - **Plan prices and contents** on `plans.html` are placeholders.
 - **Registry** sign-ups are only stored in the browser (`localStorage`). They need a real mailing-list or backend endpoint.
-- **Footer**: no social links yet (handles not confirmed); "Returns" points to the FAQ.
+- **Footer**: no social links or copyright line yet; "Returns" points to the FAQ.
 - How it works is waiting on the extra hooks and art.

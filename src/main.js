@@ -150,8 +150,8 @@ Promise.all([preload((p) => { loaded = p; showCount(); }), written]).then(() => 
   setupGallery();
   setupKirti();
   setupShop();
-  setupFaq();
   setupRegistry();
+  setupFaq();
   setupStrobeFooter($('#footer'), { reduce, ScrollTrigger });
   setupHeaderTheme();
   ScrollTrigger.refresh();
@@ -164,6 +164,7 @@ function exitLoader(heat) {
   const p = { v: 0 };
   const ring = $('#loaderMark .ka__ring');
   const tl = gsap.timeline();
+  gsap.set(mark, { transformPerspective: 900 });
   if (fastIntro) tl.timeScale(1.8);
   // the ink turns to wax: the blob floods in, the strokes rise as a marigold impression
   tl.to('.loader__meta', { opacity: 0, duration: 0.3 }, 0)
@@ -175,14 +176,19 @@ function exitLoader(heat) {
     .to(mark, { scale: 0.93, duration: 0.14, ease: 'power2.in' }, 0.62)
     .to(mark, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.45)' }, 0.76)
     .to('#waxBlob', { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.5)' }, 0.76)
+    // then it turns over, like a coin, and lands as the actual mark
+    .to(mark, { rotationY: 90, duration: 0.24, ease: 'power2.in' }, 1.12)
+    .set(['#loaderMark .loader__wax', '#loaderMark .ka'], { opacity: 0 }, 1.36)
+    .set('#loaderLogo', { opacity: 1 }, 1.36)
+    .fromTo(mark, { rotationY: -90 }, { rotationY: 0, duration: 0.6, ease: 'back.out(1.6)', immediateRender: false }, 1.36)
     // the hill of colour rises and takes the page
-    .set(canvas, { opacity: 1 }, 1.3)
-    .to(p, { v: 1, duration: 1.9, ease: 'power1.inOut', onUpdate: () => rise && rise.draw(p.v) }, 1.3)
-    .to(mark, { y: '-8vh', scale: 0.8, opacity: 0, duration: 0.8, ease: 'power2.in' }, 2.0)
+    .set(canvas, { opacity: 1 }, 1.75)
+    .to(p, { v: 1, duration: 1.9, ease: 'power1.inOut', onUpdate: () => rise && rise.draw(p.v) }, 1.75)
+    .to(mark, { y: '-8vh', scale: 0.8, opacity: 0, duration: 0.8, ease: 'power2.in' }, 2.45)
     .add(() => {
       if (!rise) loader.style.background = C.maroon;
       heat && heat.start();
-    }, 2.6)
+    }, 3.05)
     .add(() => {
       rise && rise.dispose();
       loader.remove();
@@ -190,8 +196,8 @@ function exitLoader(heat) {
       lenis && lenis.start();
       ScrollTrigger.refresh();
       if (location.hash && $(location.hash)) scrollToTarget(location.hash, true);
-    }, 3.2)
-    .add(heroIntro(heat), 2.35);
+    }, 3.65)
+    .add(heroIntro(heat), 2.8);
 }
 
 /* ---------------------------------------------------------
@@ -237,7 +243,6 @@ function setupMenu() {
     e.preventDefault();
     if (open) { toggle(false); setTimeout(() => scrollToTarget(href), 500); } else scrollToTarget(href);
   }));
-  $('#toTop').addEventListener('click', () => (lenis ? lenis.scrollTo(0, { duration: 2.2 }) : window.scrollTo(0, 0)));
 }
 
 // The Menu button takes its ground from whatever section sits directly beneath it.
@@ -267,15 +272,17 @@ function setupHero() {
   const canvas = $('#heroCanvas');
   const heat = createHeatword(canvas, {
     reduce,
+    align: ['left', 'left', 'left'],
+    valign: 'top',
     insets: (W, H) => {
-      const narrow = W < 720;
-      return { top: Math.max(76, H * 0.1), bottom: Math.max(72, H * 0.1), left: narrow ? 20 : Math.max(28, W * 0.04), right: narrow ? 20 : Math.max(28, W * 0.04) };
+      if (W < 720) return { top: 84, bottom: H * 0.44, left: 20, right: 20 };
+      return { top: Math.max(28, H * 0.045), bottom: Math.max(86, H * 0.13), left: Math.max(28, W * 0.04), right: Math.max(W * 0.36, 380) };
     },
   });
   if (!heat) $('.hero__fly').insertAdjacentHTML('beforeend', '<p class="hero__fallback">The Khat Society</p>');
   if (window.matchMedia('(hover: none)').matches) $('.hero__hint').textContent = 'Touch the words to warm the wax';
   if (!reduce) {
-    gsap.set('.hero__tag, .hero__hint, .hero__cue', { opacity: 0, y: 10 });
+    gsap.set('.hero__tag, .hero__hint, .hero__cue, .hero__side > *', { opacity: 0, y: 10 });
     // 3D page flythrough: the camera flies into "Khat" and out into the red of the letter
     const tl = gsap.timeline({
       scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=140%', pin: '.hero__stage', scrub: 1, anticipatePin: 1, invalidateOnRefresh: true },
@@ -288,6 +295,7 @@ function setupHero() {
       { scale: 11, rotateX: 8, ease: 'power2.in', duration: 1 }, 0)
       .to('.hero__fly', { opacity: 0, duration: 0.35, ease: 'none' }, 0.6)
       .to('.hero__tag, .hero__hint, .hero__cue', { opacity: 0, duration: 0.15 }, 0)
+      .to('.hero__side', { opacity: 0, x: 40, duration: 0.3 }, 0)
       .fromTo('.hero__under', { scale: 1.3 }, { scale: 1, duration: 1, ease: 'power2.out' }, 0)
       .fromTo('.hero__under span', { opacity: 0, scale: 0.6 }, { opacity: 0.12, scale: 1, duration: 0.6 }, 0.4);
   }
@@ -301,7 +309,8 @@ function heroIntro(heat) {
     [0, 1, 2].forEach((i) => tl.to(r, { [i]: 1, duration: 1.15, ease: 'expo.out' }, i * 0.16));
     tl.add(() => heat.burst(0), 0.35);
   }
-  tl.to('.hero__tag, .hero__hint, .hero__cue', { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 0.7);
+  tl.to('.hero__side > *', { opacity: 1, y: 0, duration: 0.9, stagger: 0.09, ease: 'power3.out' }, 0.45)
+    .to('.hero__tag, .hero__hint, .hero__cue', { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 0.7);
   return tl;
 }
 
@@ -526,7 +535,7 @@ function setupDetails() {
    --------------------------------------------------------- */
 function setupRegistry() {
   const st = { trigger: '.registry', start: 'top 65%' };
-  gsap.from('.rt > *', { yPercent: 110, duration: 1.2, stagger: 0.12, ease: 'expo.out', scrollTrigger: st });
+  gsap.from('.rt > *', { yPercent: 150, duration: 1.2, stagger: 0.12, ease: 'expo.out', scrollTrigger: st });
   gsap.from('.registry__mark', { y: 20, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: st });
   gsap.from('.registry__mark .seal', { rotate: -140, scale: 0.2, duration: 1.3, ease: 'expo.out', scrollTrigger: st });
   gsap.from('.registry__form > *', { y: 30, opacity: 0, stagger: 0.08, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.registry', start: 'top 60%' } });

@@ -19,6 +19,7 @@
   <canvas class="loader__rise" id="riseCanvas"></canvas>
   <div class="loader__mark" id="loaderMark">
     <svg class="loader__wax" viewBox="0 0 200 200"><path id="waxBlob"/><circle class="loader__wax-rim" cx="100" cy="100" r="80"/></svg>
+    <span class="seal loader__logo" id="loaderLogo"><span>क</span></span>
     <!-- brush strokes injected here -->
   </div>
   <p class="loader__meta mono"><span>Writing</span><span id="loaderCount">000</span></p>
@@ -40,8 +41,8 @@
       <li><a href="#gallery" data-nav><span class="mono">03</span><span class="menu__t">The gallery</span></a></li>
       <li><a href="#kirti" data-nav><span class="mono">04</span><span class="menu__t">From Kirti</span></a></li>
       <li><a href="#shop" data-nav><span class="mono">05</span><span class="menu__t">Shop &amp; the Club</span></a></li>
-      <li><a href="#faq" data-nav><span class="mono">06</span><span class="menu__t">Shipping &amp; FAQ</span></a></li>
-      <li><a href="#registry" data-nav><span class="mono">07</span><span class="menu__t">Join the Registry</span></a></li>
+      <li><a href="#registry" data-nav><span class="mono">06</span><span class="menu__t">Join the Registry</span></a></li>
+      <li><a href="#faq" data-nav><span class="mono">07</span><span class="menu__t">Shipping &amp; FAQ</span></a></li>
     </ol>
     <aside class="menu__aside">
       <div class="menu__def"><span class="deva">ख़त</span> <em>khat (n.)</em> — a letter, by hand.</div>
@@ -61,6 +62,17 @@
     <div class="hero__fly">
       <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <h1 class="sr">The Khat Society</h1>
+      <aside class="hero__side">
+        <p class="hero__def"><span class="deva" lang="hi">ख़त</span><span><em>khat (n.)</em> — a letter, by hand.</span></p>
+        <p class="hero__lede">An artist-run studio, shop and letter-writing club. Original work for the wall. Letters for the people you keep.</p>
+        <ol class="hero__index">
+          <li><a href="#letter" data-nav><span class="mono">01</span>The letter</a></li>
+          <li><a href="#gallery" data-nav><span class="mono">03</span>The gallery</a></li>
+          <li><a href="#shop" data-nav><span class="mono">05</span>Shop &amp; the Club</a></li>
+          <li><a href="#registry" data-nav><span class="mono">06</span>Join the Registry</a></li>
+        </ol>
+        <div class="hero__postmark" data-postmark aria-hidden="true"></div>
+      </aside>
       <p class="hero__tag mono">Art, post &amp; things worth keeping</p>
       <p class="hero__hint mono" aria-hidden="true">Move across the words to warm the wax</p>
       <div class="hero__cue mono" aria-hidden="true"><span>Scroll</span><i></i></div>
@@ -291,40 +303,7 @@
   </div>
 </section>
 
-<!-- ============ 06. FAQ ============ -->
-<section class="faq" id="faq" data-theme="paper">
-  <div class="wrap faq__grid">
-    <div class="faq__side">
-      <p class="eyebrow">06 — Shipping &amp; FAQ</p>
-      <h2>Ten to fourteen days. <em>We write when it lands.</em></h2>
-      <div class="cyl" aria-hidden="true"><div class="cyl__ring" id="cylRing"></div></div>
-    </div>
-    <div class="faq__list">
-      <details class="q" open>
-        <summary><span class="mono q__n">01</span><span class="q__t">Will the recipient know who sent the art parcel?</span><span class="q__x" aria-hidden="true"></span></summary>
-        <div class="q__a"><p>Yes. Every parcel carries a wax-sealed sender card, hand-addressed at the desk.</p></div>
-      </details>
-      <details class="q">
-        <summary><span class="mono q__n">02</span><span class="q__t">How long does the post take?</span><span class="q__x" aria-hidden="true"></span></summary>
-        <div class="q__a"><p>Ten to fourteen days within India; three weeks or so overseas. We write when it lands.</p></div>
-      </details>
-      <details class="q">
-        <summary><span class="mono q__n">03</span><span class="q__t">Can I keep a date for next year?</span><span class="q__x" aria-hidden="true"></span></summary>
-        <div class="q__a"><p>The Date-keeper holds birthdays and anniversaries and writes to you a month before.</p></div>
-      </details>
-      <details class="q">
-        <summary><span class="mono q__n">04</span><span class="q__t">Do you ship outside India?</span><span class="q__x" aria-hidden="true"></span></summary>
-        <div class="q__a"><p>Yes, by registered post. Overseas parcels take about three weeks.</p></div>
-      </details>
-      <details class="q">
-        <summary><span class="mono q__n">05</span><span class="q__t">When do invitation suites and new plans open?</span><span class="q__x" aria-hidden="true"></span></summary>
-        <div class="q__a"><p>They open to the Registry first. Leave your address below and we will write before anyone else hears.</p></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 07. JOIN THE REGISTRY ============ -->
+<!-- ============ 06. JOIN THE REGISTRY ============ -->
 <section class="registry" id="registry" data-theme="maroon">
   <div class="registry__inner wrap">
     <div class="registry__left">
@@ -333,7 +312,7 @@
     </div>
     <div class="registry__right">
       <div class="registry__form" id="regFormWrap">
-        <p class="eyebrow eyebrow--gold">07 — The Registry</p>
+        <p class="eyebrow eyebrow--gold">06 — The Registry</p>
         <p class="registry__lede">One list, kept by hand. Drop notes and print releases come to your inbox before anywhere else, and plans and invitation suites open here first.</p>
         <ul class="registry__perks mono">
           <li>First look at every drop</li>
@@ -365,6 +344,39 @@
   </div>
 </section>
 
+<!-- ============ 07. FAQ ============ -->
+<section class="faq" id="faq" data-theme="paper">
+  <div class="wrap faq__grid">
+    <div class="faq__side">
+      <p class="eyebrow">07 — Shipping &amp; FAQ</p>
+      <h2>Ten to fourteen days. <em>We write when it lands.</em></h2>
+      <div class="cyl" aria-hidden="true"><div class="cyl__ring" id="cylRing"></div></div>
+    </div>
+    <div class="faq__list">
+      <details class="q" open>
+        <summary><span class="mono q__n">01</span><span class="q__t">Will the recipient know who sent the art parcel?</span><span class="q__x" aria-hidden="true"></span></summary>
+        <div class="q__a"><p>Yes. Every parcel carries a wax-sealed sender card, hand-addressed at the desk.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="mono q__n">02</span><span class="q__t">How long does the post take?</span><span class="q__x" aria-hidden="true"></span></summary>
+        <div class="q__a"><p>Ten to fourteen days within India; three weeks or so overseas. We write when it lands.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="mono q__n">03</span><span class="q__t">Can I keep a date for next year?</span><span class="q__x" aria-hidden="true"></span></summary>
+        <div class="q__a"><p>The Date-keeper holds birthdays and anniversaries and writes to you a month before.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="mono q__n">04</span><span class="q__t">Do you ship outside India?</span><span class="q__x" aria-hidden="true"></span></summary>
+        <div class="q__a"><p>Yes, by registered post. Overseas parcels take about three weeks.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="mono q__n">05</span><span class="q__t">When do invitation suites and new plans open?</span><span class="q__x" aria-hidden="true"></span></summary>
+        <div class="q__a"><p>They open to the Registry first. Leave your address <a href="#registry" data-nav>on the Registry</a> and we will write before anyone else hears.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- ============ FOOTER: the ending statement ============ -->
@@ -372,14 +384,7 @@
   <img class="sdf__corner sdf__corner--tl" src="assets/corner-paisley.jpg" alt="">
   <img class="sdf__corner sdf__corner--tr" src="assets/corner-paisley.jpg" alt="">
   <div class="sdf__head">
-    <div class="sdf__seal" data-ent><svg viewBox="0 0 100 100" aria-hidden="true">
-      <defs><path id="sealCirc" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
-      <g class="sdf__seal-ring"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="1"/>
-      <text font-size="8.6" letter-spacing="2.1"><textPath href="#sealCirc">THE KHAT SOCIETY · BY HAND ·</textPath></text></g>
-      <circle cx="50" cy="50" r="27" fill="#7A2632"/><text x="50" y="62" text-anchor="middle" class="sdf__seal-ka">क</text>
-    </svg><span class="sr">The Khat Society</span></div>
-    <p class="sdf__year mono" data-ent>Things worth keeping<b>Ed. 2026</b></p>
-    <div class="sdf__code" data-ent><svg id="barcode" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg><span class="mono">KS 2026 0001 RP</span></div>
+    <p class="sdf__line" data-ent>Things worth keeping.</p>
   </div>
 
   <div class="sdf__stage" id="sdfStage">
@@ -394,6 +399,7 @@
         <li><a href="#faq" data-nav>Shipping &amp; FAQ</a></li><li><a href="#faq" data-nav>Returns</a></li><li><a href="#registry" data-nav>Join the Registry</a></li></ul></div>
     </nav>
     <button class="sdf__sun" id="sdfSun" aria-label="Replay the seal"></button>
+    <div class="sdf__ka" id="sdfKa" aria-hidden="true"></div>
     <div class="sdf__band">
       <svg class="sdf__word" id="sdfWord" aria-hidden="true">
         <defs>
@@ -403,20 +409,14 @@
             <feComposite in="SourceGraphic" in2="holes" operator="in"/>
           </filter>
         </defs>
-        <g filter="url(#grit)"><text id="sdfText" x="0" y="0">THE KHAT SOCIETY</text></g>
+        <g filter="url(#grit)"><text id="sdfText" x="0" y="0">KHAT SOCIETY</text></g>
       </svg>
       <span class="sr">The Khat Society</span>
       <img class="sdf__corner sdf__corner--bl" src="assets/corner-paisley.jpg" alt="">
       <img class="sdf__corner sdf__corner--br" src="assets/corner-paisley.jpg" alt="">
     </div>
-    <div class="sdf__ka" id="sdfKa" aria-hidden="true"></div>
   </div>
 
-  <div class="sdf__legal mono">
-    <span>© 2026 The Khat Society</span>
-    <span class="sdf__legal-mid">Painted, penned &amp; posted by hand</span>
-    <button class="sdf__top mono" id="toTop">Back to top <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-  </div>
 </footer>
 
 <div class="grain" aria-hidden="true"></div>
