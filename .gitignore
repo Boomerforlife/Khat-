@@ -2,3 +2,11 @@ node_modules
 dist
 .DS_Store
 *.log
+
+# working files
+Reference/
+Code references/
+*.docx
+~$*
+*.zip
+*.pdf

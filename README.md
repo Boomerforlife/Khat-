@@ -2,23 +2,24 @@
 
 An animated, scroll-driven redesign of [khatsociety.com](https://khatsociety.com), built on the Khat Society Brand Guidelines (Edition 01).
 
-## Flow
+## Flow (revision 2)
 
-0. **Loader**: a wax seal stamps, the brass ring fills as assets load, and the envelope flap lifts away
-1. **Hero**: a Three.js envelope among floating framed prints. Scrolling breaks the seal, opens the flap, raises the letter and moves the camera into it
-2. **Founder's note**: ख़त (*khat*, n.) and Kirti's letter, which unfolds in 3D while the ink fills in word by word, followed by the three pillars
-3. **Gallery + invitation suites**: a curved, pinned horizontal wall of framed prints on maroon
-4. **Shop + Snail Mail Club**: tilt cards, plus subscription plans styled as perforated postage stamps
-5. **How it works**: an envelope travels a postal route drawn as you scroll
-6. **Shipping & FAQ**: a postmark that lands, and animated answers
-7. **The Registry** (wishlist): email signup that folds into a sealed envelope
-8. **Footer**: the closing line "Things worth keeping."
+0. **Loader**: the क is written stroke by stroke (headline, stem, loop, curl, ring), turns into a wax seal, and a hill of colour rises into the hero (after Cycloto's Scroll Gradient Reveal, in WebGL)
+1. **Hero**: *The / Khat / Society* filling the screen as a heat map (after Bencho's Heat Word): the words glow through wax, post-box red, brass and marigold wherever the pointer moves. Scrolling flies the camera through "Khat" (3D page flythrough)
+2. **The letter**: चिट्ठी मिली? written in akshara by akshara on the poster's red, the letters a window onto the jali (text mask), "Art you can hold. Letters that arrive." and two rails moving with the scroll. The whole poster is then posted, genie-style, into a letter slot
+3. **How it works**: back on cotton rag; an envelope travels the post route
+4. **The gallery**: a full-frame grid; any piece opens to full size with its description (after Aceternity's Layout Grid, with GSAP Flip)
+5. **From Kirti**: a frame of stamps (drawn in code from the studio's own art) around her note; the words ink in and the key lines are highlighted as you scroll
+6. **Shop & the Club**: expanding panels; the Snail Mail Club without prices, linking to **plans.html**, where "Hold my place" returns to the Registry
+7. **Shipping & FAQ**: questions beside a turning drum of the work (cylinder carousel)
+8. **Join the Registry**: the title large on the left with the seal, the form on the right; the Join button floods with wax on hover; signing up draws, folds and seals an envelope
+9. **Footer**: a printed poster (after the Strobe Diva footer): seal, edition and barcode, a red sun, the brush क with echoes that follow the pointer, and the wordmark set edge to edge in distressed red, with paisley corners on all four sides
 
-Navigation is hidden behind the **Menu** button.
+Navigation lives behind the **Menu** button only.
 
 ## Stack
 
-Vite · GSAP 3 (ScrollTrigger, MotionPath) · Lenis smooth scroll · Three.js
+Vite (two pages: `index.html`, `plans.html`) · GSAP 3 (ScrollTrigger, MotionPath, Flip) · Lenis smooth scroll · plain WebGL for the loader and hero
 
 ```bash
 npm install
@@ -28,12 +29,13 @@ npm run build    # static site in dist/
 
 ## Brand rules followed
 
-Palette (Khat Maroon `#5E1F2D`, Cotton Rag `#F4ECDD`, Iron-gall Ink `#2A1A17`, Brass `#C8963E`, Marigold `#E2BE7A`), Cormorant Garamond / Spectral / Tiro Devanagari Hindi / IBM Plex Mono, square corners, hairline rules, no drop shadows, gradients or pill buttons, gold never used for body text on paper, and motifs shown as real scanned artefacts.
+Khat Maroon `#5E1F2D`, Sealing Wax, Post-box Red, Brass, Marigold, Cotton Rag and Iron-gall Ink; Cormorant Garamond and Spectral; Sahitya for Devanagari and JetBrains Mono for labels (self-hosted from `public/fonts`, OFL); square corners, hairline rules, no drop shadows or pill buttons. No mention of a city or "atelier" anywhere.
 
-Motion follows the viewer's **Reduce Motion** setting: with it on, the loader, pinning and scrubbing are skipped and everything is shown in its final state.
+Motion follows the viewer's **Reduce Motion** setting: with it on there is no loader, pinning or scrubbing, and everything is shown in its final state.
 
 ## To do before launch
 
-- **Plan prices and contents** in the Snail Mail Club are placeholders.
+- **Plan prices and contents** on `plans.html` are placeholders.
 - **Registry** sign-ups are only stored in the browser (`localStorage`). They need a real mailing-list or backend endpoint.
-- Shop cards link to the Registry until real product pages exist.
+- **Footer**: no social links yet (handles not confirmed); "Returns" points to the FAQ.
+- How it works is waiting on the extra hooks and art.
