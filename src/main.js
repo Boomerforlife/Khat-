@@ -124,7 +124,10 @@ const countEl = $('#loaderCount');
 })();
 
 document.body.classList.add('is-loading');
-const fastIntro = !!location.hash; // arriving for a section (e.g. from the plans page): a quicker hello
+const fastIntro = !!location.hash; // arriving for a section: a quicker hello
+const quickIntro = !reduce && document.documentElement.classList.contains('quick-intro'); // back from the plans page
+// restored from the back/forward cache: nothing to replay
+window.addEventListener('pageshow', (e) => { if (e.persisted) try { sessionStorage.removeItem('khat-from-plans'); } catch (err) { /* private mode */ } });
 let loaded = 0, drawn = 0;
 const showCount = () => { countEl.textContent = String(Math.round(Math.min(loaded, drawn) * 100)).padStart(3, '0'); };
 
@@ -133,7 +136,7 @@ strokes.forEach((s, i) => {
   writeTl.to(s.el, { strokeDashoffset: 0, duration: s.t * 0.85, ease: i === strokes.length - 1 ? 'power2.inOut' : 'power1.inOut' }, i ? '+=0.06' : 0.15);
 });
 if (fastIntro) writeTl.timeScale(2.4);
-const written = reduce ? Promise.resolve() : new Promise((res) => writeTl.eventCallback('onComplete', res).play());
+const written = reduce || quickIntro ? Promise.resolve() : new Promise((res) => writeTl.eventCallback('onComplete', res).play());
 
 Promise.all([preload((p) => { loaded = p; showCount(); }), written]).then(() => {
   setupMenu();
@@ -155,8 +158,27 @@ Promise.all([preload((p) => { loaded = p; showCount(); }), written]).then(() => 
   setupStrobeFooter($('#footer'), { reduce, ScrollTrigger });
   setupHeaderTheme();
   ScrollTrigger.refresh();
-  exitLoader(heat);
+  if (quickIntro) openDoors(heat); else exitLoader(heat);
 });
+
+/* Back from the plans page: the page waits behind a sealed letter, which opens down the middle
+   (the seal splitting with it) onto wherever the visitor was headed. About a second. */
+function openDoors(heat) {
+  const L = $('#doors .door--l'), R = $('#doors .door--r');
+  document.body.classList.remove('is-loading');
+  lenis && lenis.start();
+  ScrollTrigger.refresh();
+  // Lenis still holds the page height from before the sections were built: measure again, then jump
+  if (location.hash && $(location.hash)) { lenis && lenis.resize(); scrollToTarget(location.hash, true); }
+  heat && heat.start();
+  gsap.timeline({ onComplete: () => loader.remove() })
+    .fromTo('#doors .door__seal', { scale: 1.14 }, { scale: 1, duration: 0.26, ease: 'power3.in' }, 0)
+    .to('#doors .doors__seam', { opacity: 1, duration: 0.12 }, 0.24)
+    .to(L, { xPercent: -52, rotation: -2.5, transformOrigin: '0% 100%', duration: 0.78, ease: 'expo.inOut' }, 0.3)
+    .to(R, { xPercent: 52, rotation: 2.5, transformOrigin: '100% 100%', duration: 0.78, ease: 'expo.inOut' }, 0.3)
+    .to('#doors .doors__seam', { opacity: 0, scaleY: 0, duration: 0.3 }, 0.34)
+    .add(heroIntro(heat), 0.5);
+}
 
 function exitLoader(heat) {
   const canvas = $('#riseCanvas');
@@ -195,7 +217,7 @@ function exitLoader(heat) {
       document.body.classList.remove('is-loading');
       lenis && lenis.start();
       ScrollTrigger.refresh();
-      if (location.hash && $(location.hash)) scrollToTarget(location.hash, true);
+      if (location.hash && $(location.hash)) { lenis && lenis.resize(); scrollToTarget(location.hash, true); }
     }, 3.65)
     .add(heroIntro(heat), 2.8);
 }

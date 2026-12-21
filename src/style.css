@@ -124,6 +124,19 @@ p{margin:0}
 .loader__meta{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:18px;color:var(--maroon)}
 .loader__meta span:last-child{min-width:3ch}
 
+/* the quick return: a letter, sealed, opens down the middle */
+.doors{position:fixed;inset:0;z-index:460;pointer-events:none}
+.loader .doors{position:absolute;display:none}
+.door{position:absolute;inset:0;background:var(--maroon);display:grid;place-items:center}
+.door--l{clip-path:inset(0 50% 0 0)}
+.door--r{clip-path:inset(0 0 0 50%)}
+.door__seal{width:clamp(108px,18vmin,156px);height:clamp(108px,18vmin,156px);font-size:clamp(56px,9.4vmin,82px);border-width:2px;box-shadow:inset 0 0 0 clamp(7px,1.1vmin,10px) var(--wax-d)}
+.doors__seam{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:var(--marigold);opacity:0}
+.doors--page{visibility:hidden}
+.quick-intro .loader{background:transparent}
+.quick-intro .loader__mark,.quick-intro .loader__meta,.quick-intro .loader__rise{display:none}
+.quick-intro .loader .doors{display:block}
+
 /* ==========================================================
    MENU — only the button lives on the page
    ========================================================== */

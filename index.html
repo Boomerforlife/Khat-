@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<script>
+  /* back from the plans page: a short "opened on arrival" instead of the whole written intro */
+  try { if (sessionStorage.getItem('khat-from-plans') || /\/plans\.html/.test(document.referrer)) document.documentElement.classList.add('quick-intro'); sessionStorage.removeItem('khat-from-plans'); } catch (e) {}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237A2632' stroke='%23C8963E' stroke-width='2'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' fill='%23E2BE7A'%3E%E0%A4%95%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -23,6 +27,11 @@
     <!-- brush strokes injected here -->
   </div>
   <p class="loader__meta mono"><span>Writing</span><span id="loaderCount">000</span></p>
+  <div class="doors" id="doors" aria-hidden="true">
+    <div class="door door--l"><span class="seal door__seal"><span>क</span></span></div>
+    <div class="door door--r"><span class="seal door__seal"><span>क</span></span></div>
+    <i class="doors__seam"></i>
+  </div>
 </div>
 
 <!-- ============ MENU (only the button lives on the page) ============ -->

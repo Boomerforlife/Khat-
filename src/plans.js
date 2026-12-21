@@ -8,6 +8,29 @@ import Lenis from 'lenis';
 gsap.registerPlugin(ScrollTrigger);
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Leaving for the main page: the letter is closed and sealed on the way out, and the main
+   page opens it on arrival instead of writing its whole intro again. */
+const markReturn = () => { try { sessionStorage.setItem('khat-from-plans', '1'); } catch (e) { /* private mode */ } };
+window.addEventListener('pagehide', markReturn); // the back button too
+const doors = document.getElementById('doors');
+const closeDoors = (href) => {
+  const L = doors.querySelector('.door--l'), R = doors.querySelector('.door--r');
+  gsap.timeline({ onComplete: () => { window.location.href = href; } })
+    .set(doors, { visibility: 'visible', pointerEvents: 'auto' })
+    .fromTo(L, { xPercent: -52 }, { xPercent: 0, duration: 0.42, ease: 'expo.in' }, 0)
+    .fromTo(R, { xPercent: 52 }, { xPercent: 0, duration: 0.42, ease: 'expo.in' }, 0)
+    .fromTo(doors.querySelectorAll('.door__seal'), { scale: 1.5, opacity: 0 }, { scale: 1.14, opacity: 1, duration: 0.2, ease: 'power2.out' }, 0.34);
+};
+document.querySelectorAll('a[href^="index.html"]').forEach((a) => a.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  markReturn();
+  if (reduce) return;
+  e.preventDefault();
+  closeDoors(a.href);
+}));
+// coming back to this page from the cache: the doors are open again
+window.addEventListener('pageshow', (e) => { if (e.persisted) gsap.set(doors, { visibility: 'hidden', pointerEvents: 'none' }); });
+
 if (!reduce) {
   const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
   lenis.on('scroll', ScrollTrigger.update);
