@@ -54,4 +54,5 @@
   .pg__steps{grid-template-columns:1fr}
   .pg__steps li,.pg__steps li+li{padding:24px 0;border-right:0;border-bottom:1px solid var(--rule)}
   .pg__back .mono{font-size:10px}
+  .pg__cta{white-space:nowrap;font-size:14px;padding:10px 14px}
 }

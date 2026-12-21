@@ -20,11 +20,18 @@ export function setupStrobeFooter(root, { reduce = false, ScrollTrigger } = {}) 
   const ka = kaBox.firstElementChild;
 
   /* ---- layout: the sun and its क centred in the open middle, dipping behind the band ---- */
+  let stacked = null;
   function layout() {
     const w = stage.clientWidth, h = stage.clientHeight;
     const narrow = w < 720;
+    // on a phone the wordmark stacks, KHAT over SOCIETY, so it can be set large
+    if (stacked !== narrow) {
+      stacked = narrow;
+      text.setAttribute('text-anchor', narrow ? 'middle' : 'start');
+      text.innerHTML = narrow ? '<tspan x="0" dy="0">KHAT</tspan><tspan x="0" dy="0.92em">SOCIETY</tspan>' : 'KHAT SOCIETY';
+    }
     const bandTop = h - band.clientHeight;
-    const disc = Math.min(bandTop * 1.02, w * (narrow ? 0.7 : 0.3));
+    const disc = Math.min(bandTop * 1.02, w * (narrow ? 0.64 : 0.3));
     const cy = bandTop - disc * 0.2; // the lower part of the sun sets behind the band
     sun.style.setProperty('--disc', `${disc}px`);
     sun.style.setProperty('--disc-top', `${cy - disc / 2}px`);
@@ -38,7 +45,7 @@ export function setupStrobeFooter(root, { reduce = false, ScrollTrigger } = {}) 
     const bw = band.clientWidth, bh = band.clientHeight;
     const padX = Math.max(16, bw * 0.02);
     const sx = (bw - padX * 2) / bb.width;
-    const sy = clamp((bh * 0.8) / bb.height, sx * 0.8, sx * 1.6);
+    const sy = clamp((bh * (narrow ? 0.78 : 0.8)) / bb.height, sx * 0.8, sx * 1.6);
     const top = (bh - bb.height * sy) / 2;
     text.setAttribute('transform', `translate(${padX - bb.x * sx} ${top - bb.y * sy}) scale(${sx} ${sy})`);
     word.setAttribute('viewBox', `0 0 ${bw} ${bh}`);

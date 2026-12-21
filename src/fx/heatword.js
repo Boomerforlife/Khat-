@@ -50,7 +50,7 @@ void main(){
 
 const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
 
-export function createHeatword(canvas, { lines = ['The', 'Khat', 'Society'], align = ['left', 'center', 'right'], valign = 'center', bg = '#5E1F2D', cool = '#9C6B6B', font = '"Cormorant Garamond"', weight = 600, reduce = false, insets = () => ({ top: 96, right: 40, bottom: 96, left: 40 }) } = {}) {
+export function createHeatword(canvas, { lines = ['The', 'Khat', 'Society'], align = ['left', 'center', 'right'], valign = 'center', onLayout = null, bg = '#5E1F2D', cool = '#9C6B6B', font = '"Cormorant Garamond"', weight = 600, reduce = false, insets = () => ({ top: 96, right: 40, bottom: 96, left: 40 }) } = {}) {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
   if (!gl) return null;
 
@@ -133,6 +133,7 @@ export function createHeatword(canvas, { lines = ['The', 'Khat', 'Society'], ali
     hx.fillStyle = '#000'; hx.fillRect(0, 0, heatC.width, heatC.height);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(U.uRes, canvas.width, canvas.height);
+    onLayout && onLayout(box, W, H);
   }
 
   /* ---- heat ---- */

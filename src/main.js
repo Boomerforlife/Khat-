@@ -274,6 +274,8 @@ function setupHero() {
     reduce,
     align: ['left', 'left', 'left'],
     valign: 'top',
+    // on a phone the column sits straight under the words
+    onLayout: (box) => { const l = box.lines[2]; $('.hero__side').style.setProperty('--wb', `${Math.round(l.y + l.h)}px`); },
     insets: (W, H) => {
       if (W < 720) return { top: 84, bottom: H * 0.44, left: 20, right: 20 };
       return { top: Math.max(28, H * 0.045), bottom: Math.max(86, H * 0.13), left: Math.max(28, W * 0.04), right: Math.max(W * 0.36, 380) };
