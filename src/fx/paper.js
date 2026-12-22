@@ -39,6 +39,9 @@ const cancel = () => `<svg class="pstamp__cancel" viewBox="0 0 100 100" aria-hid
 export function buildStamps(container, hole, asset) {
   const r = rng(26);
   const W = container.clientWidth, H = container.clientHeight;
+  // the strip below the frame that the stamps run on into (the next section's top)
+  const spill = parseFloat(getComputedStyle(container.parentElement).getPropertyValue('--spill')) || 0;
+  const edge = H - spill;
   const cr = container.getBoundingClientRect();
   const hx0 = hole.left - cr.left - 18, hx1 = hole.right - cr.left + 18;
   const hy0 = hole.top - cr.top - 18, hy1 = hole.bottom - cr.top + 18;
@@ -61,6 +64,13 @@ export function buildStamps(container, hole, asset) {
         const up = hy0 - h - 4, down = hy1 + 4;
         y = (y + h / 2 < (hy0 + hy1) / 2) ? up : down;
         if (Math.abs(y - y0) > h * 1.1 || y > H || y + h < 0) continue;
+      }
+      // past the foot of the frame they loosen out, fewer the further down they run
+      // (and none is cut: every stamp ends inside the strip, above the next heading)
+      if (spill && y + h > H - 8) continue;
+      if (spill && y > edge - h) {
+        const t = (y - (edge - h)) / (spill + h);
+        if (r() < 0.25 + t * 0.9) continue;
       }
       const el = document.createElement('div');
       el.className = 'pstamp';

@@ -84,7 +84,6 @@ function preload(onProgress) {
   const jobs = [
     document.fonts.load('600 100px "Cormorant Garamond"', 'The Khat Society'),
     document.fonts.load('700 100px "Cormorant Garamond"', 'THE KHAT SOCIETY'),
-    document.fonts.load('italic 500 40px "Cormorant Garamond"', 'Aa'),
     document.fonts.load('700 40px "Sahitya"', 'चिट्ठी मिली'),
     document.fonts.load('400 40px "Sahitya"', 'ख़त'),
     document.fonts.load('300 16px "Spectral"', 'Aa'),
@@ -424,28 +423,64 @@ function setupChitthi() {
 /* ---------------------------------------------------------
    02. How it works
    --------------------------------------------------------- */
-function setupHow() {
-  const trace = $('#howPathTrace');
-  const len = trace.getTotalLength();
-  gsap.set(trace, { strokeDasharray: len, strokeDashoffset: len });
-  const st = { trigger: '.how__stage', start: 'top 75%', end: 'bottom 55%', scrub: 1 };
-  const mm = gsap.matchMedia();
-  const run = () => {
-    gsap.to(trace, { strokeDashoffset: 0, ease: 'none', scrollTrigger: st });
-    gsap.to('#howEnv', { ease: 'none', scrollTrigger: st, motionPath: { path: '#howPath', align: '#howPath', alignOrigin: [0.5, 0.5], autoRotate: true } });
-  };
-  mm.add('(min-width: 721px)', run);
-  // on a phone the steps stack, so the path runs down through their numbers
-  mm.add('(max-width: 720px)', () => {
-    const svg = $('.how__path'), paths = $$('.how__path path');
-    const keep = { vb: svg.getAttribute('viewBox'), d: paths[0].getAttribute('d') };
-    svg.setAttribute('viewBox', '0 0 100 1000');
-    paths.forEach((p) => p.setAttribute('d', 'M50,0 C92,170 8,330 50,500 S92,830 50,1000'));
-    const l = trace.getTotalLength();
-    gsap.set(trace, { strokeDasharray: l, strokeDashoffset: l });
-    run();
-    return () => { svg.setAttribute('viewBox', keep.vb); paths.forEach((p) => p.setAttribute('d', keep.d)); const L = trace.getTotalLength(); gsap.set(trace, { strokeDasharray: L, strokeDashoffset: L }); };
+/* The post's path is laid out from where the numbers and their text actually sit,
+   so the envelope never crosses a text box: on a wide screen it runs level above
+   each step's text and only drops to the next number in the gap after it; on a
+   phone, where the steps stack, it runs down through the numbers, clear of the
+   text beside them. Coordinates are the stage's own pixels. */
+function howPathData() {
+  const stage = $('.how__stage');
+  const W = stage.offsetWidth, H = stage.offsetHeight;
+  const at = (el) => { let x = 0, y = 0; for (let e = el; e && e !== stage; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y]; };
+  const pts = $$('.step').map((st) => {
+    const n = $('.step__n', st), [nx, ny] = at(n);
+    const [tx] = at($('h3', st));
+    return { x: nx + n.offsetWidth / 2, y: ny + n.offsetHeight / 2, textRight: tx + $('h3', st).offsetWidth };
   });
+  const f = (v) => v.toFixed(1);
+  if (W <= 720) {
+    // down the numbers, with a gentle sway that stays inside the number column
+    const x = pts[0].x;
+    let d = `M${f(x)},0 L${f(x)},${f(pts[0].y)}`;
+    pts.forEach((B, i) => {
+      const A = pts[i - 1]; if (!A) return;
+      const dy = B.y - A.y;
+      d += ` C${f(x + 12)},${f(A.y + dy * 0.35)} ${f(x - 12)},${f(A.y + dy * 0.65)} ${f(x)},${f(B.y)}`;
+    });
+    return { d: `${d} L${f(x)},${f(H)}`, W, H };
+  }
+  // level runs and S-curves: a rise goes straight to the next number; a drop first
+  // runs level past the end of the text under the number it leaves
+  const sCurve = (x0, y0, x1, y1) => ` C${f(x0 + (x1 - x0) * 0.5)},${f(y0)} ${f(x0 + (x1 - x0) * 0.5)},${f(y1)} ${f(x1)},${f(y1)}`;
+  let d = `M${f(pts[0].x)},${f(pts[0].y)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const A = pts[i - 1], B = pts[i];
+    if (B.y <= A.y) d += sCurve(A.x, A.y, B.x, B.y);
+    else {
+      const x1 = Math.min(A.textRight + 40, B.x - 36);
+      d += ` L${f(x1)},${f(A.y)}` + sCurve(x1, A.y, B.x, B.y);
+    }
+  }
+  const last = pts[pts.length - 1];
+  d += sCurve(last.x, last.y, W - 10, 40);
+  return { d, W, H };
+}
+function setupHow() {
+  const svg = $('.how__path'), paths = $$('.how__path path');
+  const trace = $('#howPathTrace');
+  let len = 0;
+  const layout = () => {
+    const { d, W, H } = howPathData();
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    paths.forEach((p) => p.setAttribute('d', d));
+    len = trace.getTotalLength();
+    gsap.set(trace, { strokeDasharray: len });
+  };
+  layout();
+  ScrollTrigger.addEventListener('refreshInit', layout);
+  const st = { trigger: '.how__stage', start: 'top 75%', end: 'bottom 55%', scrub: 1, invalidateOnRefresh: true };
+  gsap.fromTo(trace, { strokeDashoffset: () => len }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: st });
+  gsap.to('#howEnv', { ease: 'none', scrollTrigger: st, motionPath: { path: '#howPath', align: '#howPath', alignOrigin: [0.5, 0.5], autoRotate: true } });
   gsap.to('.how__lotus', { rotate: 180, ease: 'none', scrollTrigger: { trigger: '.how', start: 'top bottom', end: 'bottom top', scrub: true } });
   $$('.step').forEach((s) => {
     gsap.from(s.children, { y: 30, opacity: 0, stagger: 0.08, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 80%' } });

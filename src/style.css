@@ -47,7 +47,9 @@ img{display:block;max-width:100%}
 a{color:var(--maroon);text-underline-offset:3px;text-decoration-thickness:1px}
 h1,h2,h3{font-family:var(--f-display);font-weight:500;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(38px,5vw,64px);line-height:1.04;text-wrap:balance}
-h2 em,h1 em{font-style:italic;color:var(--wax)}
+/* no italics anywhere: emphasis is carried by colour */
+em,i,cite,dfn,var,address{font-style:normal}
+h2 em,h1 em{color:var(--wax)}
 h3{font-weight:600;font-size:26px;line-height:1.15}
 p{margin:0}
 .mono{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
@@ -169,7 +171,7 @@ p{margin:0}
 .menu__list a{display:grid;grid-template-columns:3.2em 1fr;align-items:center;column-gap:clamp(12px,2vw,28px);padding:clamp(4px,1.1vh,12px) 0;color:var(--rag);text-decoration:none}
 .menu__list .mono{color:var(--marigold);font-size:12px;line-height:1}
 .menu__t{font-family:var(--f-display);font-size:clamp(28px,min(4.4vw,7vh),64px);line-height:1.08;font-weight:500;transition:color .25s var(--ease),padding .4s var(--ease);display:inline-block;justify-self:start}
-.menu__list a:hover .menu__t,.menu__list a:focus-visible .menu__t{color:var(--marigold);font-style:italic;padding-left:12px}
+.menu__list a:hover .menu__t,.menu__list a:focus-visible .menu__t{color:var(--marigold);padding-left:12px}
 .menu__list a[aria-current="true"] .menu__t{color:var(--marigold)}
 .menu__list a[aria-current="true"] .mono::after{content:" ●";font-size:9px}
 .menu__aside{display:flex;flex-direction:column;gap:22px;color:var(--parch);align-self:center;border-left:1px solid rgba(200,150,62,.35);padding-left:clamp(24px,4vw,56px)}
@@ -200,7 +202,8 @@ p{margin:0}
 .charm__thread{flex:1 1 auto;min-height:24px;width:2px;background:linear-gradient(var(--brass),var(--marigold));opacity:.85}
 /* the bunch hangs from the point where its own string met the thread (48.5% across) */
 .charm__body{flex:none;height:min(64vh,78%);aspect-ratio:194/344;margin-top:-2px;transform-origin:48.5% 0;pointer-events:auto;cursor:grab}
-.charm__body:active{cursor:grabbing}
+.charm__body{touch-action:none}
+.charm__body.is-held{cursor:grabbing}
 .charm__body img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
 .charm__note{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0 0;color:rgba(233,220,195,.6);text-align:center}
 .charm__note .deva{font-size:20px;letter-spacing:0;text-transform:none;color:var(--marigold)}
@@ -230,7 +233,7 @@ p{margin:0}
 }
 .chitthi__gloss{font-family:var(--f-display);font-size:clamp(18px,1.8vw,24px);color:rgba(234,217,180,.8)}
 .chitthi__lines{display:flex;flex-direction:column;font-family:var(--f-display);font-size:clamp(30px,3.6vw,54px);line-height:1.05;margin-top:12px;color:var(--rag)}
-.chitthi__line--it{font-style:italic;color:var(--marigold)}
+.chitthi__line--it{color:var(--marigold)}
 .chitthi__estd{position:absolute;right:calc(var(--pad) + 150px);top:50%;color:var(--cream);opacity:.75;transform:rotate(90deg);transform-origin:right center}
 .chitthi__postmark{position:absolute;right:var(--pad);top:88px;width:clamp(110px,12vw,170px);aspect-ratio:1;color:var(--cream);opacity:.55;transform:rotate(12deg)}
 .chitthi__stamp{
@@ -259,7 +262,7 @@ p{margin:0}
    ========================================================== */
 .how{padding:120px 0 140px;background:var(--paper);position:relative;overflow:hidden}
 .how__stage{position:relative}
-.how__path{position:absolute;left:0;top:0;width:100%;height:420px;overflow:visible}
+.how__path{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .how__path path{fill:none;stroke:var(--rule);stroke-width:1.5;stroke-dasharray:2 8;vector-effect:non-scaling-stroke}
 .how__path .how__trace{stroke:var(--wax);stroke-dasharray:none}
 .how__envelope{position:absolute;left:0;top:0;width:60px;height:40px;z-index:3}
@@ -312,9 +315,11 @@ p{margin:0}
 /* ==========================================================
    04. FROM KIRTI — a frame of stamps, her words inside
    ========================================================== */
-.kirti{position:relative;background:var(--paper)}
-.kirti__stage{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:grid;place-items:center}
-.kirti__stamps{position:absolute;inset:0;opacity:.55;filter:sepia(.2) saturate(.8)}
+/* the stamps are not cut at the foot of the frame: they run on, loosening, into the top of
+   the shop (--spill), so one section flows into the next. Kirti sits above the shop for that */
+.kirti{position:relative;z-index:1;background:var(--paper)}
+.kirti__stage{--spill:118px;position:relative;height:100vh;height:100svh;min-height:620px;display:grid;place-items:center;clip-path:inset(0 0 calc(var(--spill) * -1) 0)}
+.kirti__stamps{position:absolute;inset:0 0 calc(var(--spill) * -1) 0;opacity:.55;filter:sepia(.2) saturate(.8);pointer-events:none}
 .pstamp{
   position:absolute;width:var(--w);aspect-ratio:var(--ar);padding:6px;background:var(--rag);
   -webkit-mask:radial-gradient(circle,transparent 2.6px,#000 3px) -5px -5px/10px 10px,linear-gradient(#000 0 0) content-box;
@@ -330,12 +335,12 @@ p{margin:0}
   position:relative;z-index:2;width:min(760px,calc(100% - 2 * var(--pad)));background:var(--paper);border:1px solid var(--brass);
   outline:1px solid var(--brass);outline-offset:6px;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:22px;
 }
-.kirti__quote{margin:0;font-family:var(--f-display);font-style:italic;font-size:clamp(28px,3vw,42px);line-height:1.12;color:var(--maroon)}
+.kirti__quote{margin:0;font-family:var(--f-display);font-size:clamp(28px,3vw,42px);line-height:1.12;color:var(--maroon)}
 .kirti__body{font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--ink)}
 .kw{transition:none}
 mark{color:inherit;background:linear-gradient(var(--marigold),var(--marigold)) no-repeat 0 88%/0% 42%;padding:0 2px}
 .kirti__sign{display:flex;flex-direction:column;gap:4px;margin-top:6px}
-.kirti__name{font-family:var(--f-display);font-style:italic;font-size:34px;color:var(--wax);line-height:1}
+.kirti__name{font-family:var(--f-display);font-size:34px;color:var(--wax);line-height:1}
 .kirti__sign .mono{color:var(--muted)}
 
 /* ==========================================================
@@ -441,19 +446,21 @@ mark{color:inherit;background:linear-gradient(var(--marigold),var(--marigold)) n
 .kf{position:relative;z-index:0;min-height:100vh;min-height:100svh;aspect-ratio:16/9;background:var(--paper);color:var(--ink);overflow:hidden}
 /* the collage, its white ground knocked out so it sits on our paper */
 .kf__art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;user-select:none;will-change:transform}
-.kf__center{position:relative;z-index:2;margin:0 auto;width:min(46vw,660px);padding-top:clamp(48px,6vw,110px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(16px,2.8vh,30px);pointer-events:none}
+.kf__center{position:relative;z-index:2;margin:0 auto;width:min(76vw,1380px);padding-top:clamp(48px,6vw,110px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(16px,2.8vh,30px);pointer-events:none}
 .kf__center a,.kf__khat{pointer-events:auto}
-.kf__line{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:clamp(26px,2.6vw,40px);line-height:1;color:var(--maroon)}
-.kf__links{display:flex;justify-content:center;gap:clamp(24px,3.6vw,60px);text-align:left}
-.kf__group h3{margin:0 0 12px;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
-.kf__group ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.kf__group a{font-family:var(--f-mono);font-size:13.5px;letter-spacing:.02em;color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .35s var(--ease),color .25s var(--ease)}
+.kf__line{font-family:var(--f-display);font-weight:500;font-size:clamp(26px,2.6vw,40px);line-height:1;color:var(--maroon)}
+/* the three groups spread across the open paper between the two arms of the collage */
+.kf__links{display:flex;justify-content:space-between;width:min(62vw,1200px);text-align:left}
+.kf__group h3{margin:0 0 14px;font-family:var(--f-mono);font-size:clamp(11px,.8vw,13px);font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
+.kf__group ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.1vh,12px)}
+.kf__group a{font-family:var(--f-mono);font-size:clamp(14px,1.05vw,17px);letter-spacing:.02em;color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .35s var(--ease),color .25s var(--ease)}
 .kf__group a:hover,.kf__group a:focus-visible{background-size:100% 1px;color:var(--red);outline:none}
-/* ख़त, the biggest sticker on the desk */
-.kf__khat{display:flex;margin:0;padding:0 .06em;font-family:'Yatra One',var(--f-deva);font-weight:400;font-size:min(15vw,32vh);line-height:1.05;color:var(--red);
-  filter:drop-shadow(4px 0 0 var(--maroon)) drop-shadow(-4px 0 0 var(--maroon)) drop-shadow(0 4px 0 var(--maroon)) drop-shadow(0 -4px 0 var(--maroon))}
+/* ख़त, set clean in Khula */
+.kf__khat{display:flex;margin:clamp(4px,2vh,28px) 0 0;padding:0 .04em;font-family:'Khula',var(--f-deva);font-weight:600;font-size:min(12.5vw,26vh);line-height:1.05;letter-spacing:.01em;color:var(--red)}
+/* one solid colour, post-box red, rubbed on like chalk: a grain of fine streaks
+   and specks is masked out of the letters (a texture, not a gradient) */
+.kf__khat{color:var(--red);-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='c' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='.09 .75' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.6 0 0 0 2.95'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='c' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='.09 .75' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.6 0 0 0 2.95'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>");-webkit-mask-size:240px 240px;mask-size:240px 240px}
 .kf__khat span{display:inline-block}
-.kf__khat:hover{color:var(--wax)}
 
 
 
@@ -485,10 +492,10 @@ mark{color:inherit;background:linear-gradient(var(--marigold),var(--marigold)) n
   .kf__center{width:100%;padding:100px 18px 46vw;gap:22px}
   /* on a phone the collage runs along the bottom, a little wider than the screen */
   .kf__art{inset:auto;left:-80%;bottom:0;width:260%;max-width:none;height:auto;object-fit:fill}
-  .kf__links{gap:16px}
+  .kf__links{width:100%;gap:16px}
   .kf__group h3{font-size:9.5px;letter-spacing:.18em}
   .kf__group a{font-size:11.5px;white-space:nowrap}
-  .kf__khat{font-size:38vw}
+  .kf__khat{font-size:32vw}
   /* the hint sits over the tag line; the scroll cue keeps the right corner */
   .hero__hint{left:20px;bottom:70px;transform:none;font-size:10px;white-space:normal;max-width:50%;line-height:1.5}
   .hero__cue{right:20px;bottom:24px}
@@ -512,7 +519,7 @@ mark{color:inherit;background:linear-gradient(var(--marigold),var(--marigold)) n
   .chitthi__estd{bottom:138px;right:20px;font-size:9.5px}
   .chitthi__tag{top:auto;bottom:170px;font-size:14px}
   /* the post runs down the numbers instead of across them */
-  .how__path{width:56px;height:100%}
+  .how__envelope{width:44px;height:30px}
   .how__steps{grid-template-columns:1fr;min-height:0;gap:40px}
   .step{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:18px;row-gap:6px;max-width:none}
   .step__n{grid-row:span 2}
@@ -529,7 +536,7 @@ mark{color:inherit;background:linear-gradient(var(--marigold),var(--marigold)) n
   .panel.is-open{height:440px}
   .panel__v{writing-mode:horizontal-tb;transform:translateY(-50%);left:52px;top:50%;bottom:auto}
   .q__a p{padding-left:0}
-  .registry em,.registry i{font-style:normal}
+  .kirti__stage{--spill:96px}
 }
 
 /* ==========================================================
