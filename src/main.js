@@ -9,7 +9,7 @@ import { kaMarkup, primeStrokes } from './fx/ka.js';
 import { createRise } from './fx/rise.js';
 import { createHeatword } from './fx/heatword.js';
 import { fillPostmarks, buildStamps } from './fx/paper.js';
-import { setupStrobeFooter } from './fx/footer.js';
+import { setupCollageFooter } from './fx/footer.js';
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, Flip);
 
@@ -155,7 +155,7 @@ Promise.all([preload((p) => { loaded = p; showCount(); }), written]).then(() => 
   setupShop();
   setupRegistry();
   setupFaq();
-  setupStrobeFooter($('#footer'), { reduce, ScrollTrigger });
+  setupCollageFooter($('#footer'), { reduce, ScrollTrigger, base: BASE });
   setupHeaderTheme();
   ScrollTrigger.refresh();
   if (quickIntro) openDoors(heat); else exitLoader(heat);
@@ -638,6 +638,6 @@ function setupStatic() {
   buildCylinder();
   setupDetails();
   wireRegistryForm();
-  setupStrobeFooter($('#footer'), { reduce, ScrollTrigger });
+  setupCollageFooter($('#footer'), { reduce, ScrollTrigger, base: BASE });
   setupHeaderTheme();
 }

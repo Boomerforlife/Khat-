@@ -13,7 +13,7 @@ An animated, scroll-driven redesign of [khatsociety.com](https://khatsociety.com
 6. **Shop & the Club**: expanding panels; the Snail Mail Club without prices, linking to **plans.html**, where "Hold my place" returns to the Registry
 7. **Join the Registry**: the title large on the left with the seal, the form on the right; the Join button floods with wax on hover; signing up draws, folds and seals an envelope
 8. **Shipping & FAQ**: questions beside a turning drum of the work (cylinder carousel)
-9. **Footer**: a printed poster (after the Strobe Diva footer): the closing line "Things worth keeping.", the links either side, a red sun with the brush क centred in it, both setting behind the ink band, and KHAT SOCIETY set edge to edge in distressed red, with paisley corners on all four sides
+9. **Footer**: a collage of the desk framing the page in a U (down the left, along the bottom, up the right): the studio's own pieces cut out like stickers (the चिट्ठी मिली poster, the lotus medallion, a haveli door and a jharokha cut to their arches, the pancha, kamal and saheli cards, the Bagru print, a jali stamp) and Devanagari word stickers (प्रिय, हाथ से, चिट्ठी, डाक, स्नेह). In the open middle: "Things worth keeping.", the links, and ख़त set large. The pieces are slapped on in a sweep when the footer arrives, drift with the pointer, and clicking ख़त shuffles them
 
 Navigation lives behind the **Menu** button only.
 
