@@ -439,37 +439,11 @@ mark{color:inherit;background:linear-gradient(var(--marigold),var(--marigold)) n
 /* ==========================================================
    FOOTER — a collage of the desk, ख़त in the middle
    ========================================================== */
-.kf{position:relative;z-index:0;min-height:100vh;min-height:100svh;background:var(--paper);color:var(--ink);overflow:hidden}
-/* no z-index here: the blended pieces print straight onto the paper */
-.kf__collage{position:absolute;inset:0;pointer-events:none}
-.kp{position:absolute;pointer-events:auto;will-change:transform}
-.kp[hidden]{display:none}
-.kp__body{position:relative;width:100%}
-.kp--tall .kp__body,.kp--tall .kp__in{height:100%}
-/* cut out like a sticker: a rag-paper edge, not a shadow */
-.kp--out .kp__body{filter:drop-shadow(3px 0 0 var(--rag)) drop-shadow(-3px 0 0 var(--rag)) drop-shadow(0 3px 0 var(--rag)) drop-shadow(0 -3px 0 var(--rag))}
-.kp__in{width:100%;background-repeat:no-repeat;transition:transform .5s var(--ease)}
-.kp:hover .kp__in{transform:scale(1.05)}
-.kp__in--circle{border-radius:50%}
-.kp__in--arch{border-radius:50% 50% 0 0/24% 24% 0 0}
-.kp__in--flip{transform:scaleX(-1)}
-.kp:hover .kp__in--flip{transform:scaleX(-1)}
-.kp--blend{mix-blend-mode:multiply;pointer-events:none}
-/* the print's own paper fades out into ours (the piece is flipped, so 0 0 is its outer corner) */
-.kp--blend .kp__in{-webkit-mask:radial-gradient(140% 140% at 0 0,#000 42%,transparent 70%);mask:radial-gradient(140% 140% at 0 0,#000 42%,transparent 70%)}
-/* words and stamps are stuck on last */
-.kp--word,.kp:has(.kp__stamp){z-index:1}
-.kp__stamp{position:relative;width:100%;--ar:.8;transform:none}
-/* Devanagari word stickers */
-.kw{display:inline-block;font-family:var(--f-deva);font-weight:700;font-size:clamp(30px,3.5vw,56px);line-height:1;white-space:nowrap;padding:.1em .16em 0}
-.kp--word .kp__body{filter:drop-shadow(2px 0 0 var(--maroon)) drop-shadow(-2px 0 0 var(--maroon)) drop-shadow(0 2px 0 var(--maroon)) drop-shadow(0 -2px 0 var(--maroon)) drop-shadow(3px 0 0 var(--rag)) drop-shadow(-3px 0 0 var(--rag)) drop-shadow(0 3px 0 var(--rag)) drop-shadow(0 -3px 0 var(--rag))}
-.kw--red{color:var(--red)}
-.kw--gold{color:var(--marigold)}
-.kw--tag{background:var(--maroon);color:var(--marigold);padding:.16em .3em .06em}
-.kp:hover .kw{transform:rotate(-3deg) scale(1.06);transition:transform .4s var(--ease)}
-
-.kf__center{position:relative;z-index:2;margin:0 auto;width:min(46vw,660px);padding-top:clamp(48px,9vh,100px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(16px,2.8vh,30px);pointer-events:none}
-.kf__center a,.kf__center button{pointer-events:auto}
+.kf{position:relative;z-index:0;min-height:100vh;min-height:100svh;aspect-ratio:16/9;background:var(--paper);color:var(--ink);overflow:hidden}
+/* the collage, its white ground knocked out so it sits on our paper */
+.kf__art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;user-select:none;will-change:transform}
+.kf__center{position:relative;z-index:2;margin:0 auto;width:min(46vw,660px);padding-top:clamp(48px,6vw,110px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(16px,2.8vh,30px);pointer-events:none}
+.kf__center a,.kf__khat{pointer-events:auto}
 .kf__line{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:clamp(26px,2.6vw,40px);line-height:1;color:var(--maroon)}
 .kf__links{display:flex;justify-content:center;gap:clamp(24px,3.6vw,60px);text-align:left}
 .kf__group h3{margin:0 0 12px;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
@@ -477,11 +451,10 @@ mark{color:inherit;background:linear-gradient(var(--marigold),var(--marigold)) n
 .kf__group a{font-family:var(--f-mono);font-size:13.5px;letter-spacing:.02em;color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .35s var(--ease),color .25s var(--ease)}
 .kf__group a:hover,.kf__group a:focus-visible{background-size:100% 1px;color:var(--red);outline:none}
 /* ख़त, the biggest sticker on the desk */
-.kf__khat{display:flex;margin:0;padding:0 .06em;border:0;background:none;cursor:pointer;font-family:var(--f-deva);font-weight:700;font-size:min(30vh,21vw);line-height:1.05;color:var(--red);
+.kf__khat{display:flex;margin:0;padding:0 .06em;font-family:var(--f-deva);font-weight:700;font-size:min(15vw,32vh);line-height:1.05;color:var(--red);
   filter:drop-shadow(4px 0 0 var(--maroon)) drop-shadow(-4px 0 0 var(--maroon)) drop-shadow(0 4px 0 var(--maroon)) drop-shadow(0 -4px 0 var(--maroon))}
 .kf__khat span{display:inline-block}
 .kf__khat:hover{color:var(--wax)}
-.kf__khat:focus-visible{outline:2px solid var(--brass);outline-offset:6px}
 
 
 
@@ -505,13 +478,14 @@ mark{color:inherit;background:linear-gradient(var(--marigold),var(--marigold)) n
   .hero__index{display:none}
 }
 @media (max-width:720px){
-  .kf{min-height:max(100svh,880px)}
-  .kf__center{width:100%;padding:228px 18px 0;gap:22px}
+  .kf{aspect-ratio:auto;min-height:0}
+  .kf__center{width:100%;padding:100px 18px 46vw;gap:22px}
+  /* on a phone the collage runs along the bottom, a little wider than the screen */
+  .kf__art{inset:auto;left:-80%;bottom:0;width:260%;max-width:none;height:auto;object-fit:fill}
   .kf__links{gap:16px}
   .kf__group h3{font-size:9.5px;letter-spacing:.18em}
   .kf__group a{font-size:11.5px;white-space:nowrap}
-  .kf__khat{font-size:40vw}
-  .kw{font-size:30px}
+  .kf__khat{font-size:38vw}
   .hero__hint,.hero__cue{display:none}
   .hero__side{top:calc(var(--wb,50%) + clamp(24px,4vh,40px));bottom:auto;left:20px;right:20px;width:auto;padding:18px 0 0;border-left:0;border-top:1px solid rgba(200,150,62,.35);gap:14px}
   .hero__def{gap:12px}
