@@ -8,6 +8,7 @@ import Lenis from 'lenis';
 import { kaMarkup, primeStrokes } from './fx/ka.js';
 import { createRise } from './fx/rise.js';
 import { createHeatword } from './fx/heatword.js';
+import { createCharm } from './fx/charm.js';
 import { fillPostmarks, buildStamps } from './fx/paper.js';
 import { setupCollageFooter } from './fx/footer.js';
 
@@ -290,23 +291,25 @@ function setupHeaderTheme() {
 /* ---------------------------------------------------------
    Hero: The / Khat / Society, then a flight through the words
    --------------------------------------------------------- */
+let charm = { drop: () => {}, start: () => {} };
 function setupHero() {
   const canvas = $('#heroCanvas');
   const heat = createHeatword(canvas, {
     reduce,
     align: ['left', 'left', 'left'],
     valign: 'top',
-    // on a phone the column sits straight under the words
-    onLayout: (box) => { const l = box.lines[2]; $('.hero__side').style.setProperty('--wb', `${Math.round(l.y + l.h)}px`); },
+    // on a phone the charm hangs from just under the words
+    onLayout: (box) => { const l = box.lines[2]; $('.hero__charm').style.setProperty('--wb', `${Math.round(l.y + l.h)}px`); },
     insets: (W, H) => {
       if (W < 720) return { top: 84, bottom: H * 0.44, left: 20, right: 20 };
       return { top: Math.max(28, H * 0.045), bottom: Math.max(86, H * 0.13), left: Math.max(28, W * 0.04), right: Math.max(W * 0.36, 380) };
     },
   });
+  charm = createCharm($('#charm'), { reduce, lenis });
   if (!heat) $('.hero__fly').insertAdjacentHTML('beforeend', '<p class="hero__fallback">The Khat Society</p>');
   if (window.matchMedia('(hover: none)').matches) $('.hero__hint').textContent = 'Touch the words to warm the wax';
   if (!reduce) {
-    gsap.set('.hero__tag, .hero__hint, .hero__cue, .hero__side > *', { opacity: 0, y: 10 });
+    gsap.set('.hero__tag, .hero__hint, .hero__cue, .charm__note', { opacity: 0, y: 10 });
     // 3D page flythrough: the camera flies into "Khat" and out into the red of the letter
     const tl = gsap.timeline({
       scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=140%', pin: '.hero__stage', scrub: 1, anticipatePin: 1, invalidateOnRefresh: true },
@@ -319,7 +322,7 @@ function setupHero() {
       { scale: 11, rotateX: 8, ease: 'power2.in', duration: 1 }, 0)
       .to('.hero__fly', { opacity: 0, duration: 0.35, ease: 'none' }, 0.6)
       .to('.hero__tag, .hero__hint, .hero__cue', { opacity: 0, duration: 0.15 }, 0)
-      .to('.hero__side', { opacity: 0, x: 40, duration: 0.3 }, 0)
+      .to('.hero__charm', { yPercent: -70, opacity: 0, duration: 0.45, ease: 'power2.in' }, 0) // pulled up out of the way
       .fromTo('.hero__under', { scale: 1.3 }, { scale: 1, duration: 1, ease: 'power2.out' }, 0)
       .fromTo('.hero__under span', { opacity: 0, scale: 0.6 }, { opacity: 0.12, scale: 1, duration: 0.6 }, 0.4);
   }
@@ -333,7 +336,8 @@ function heroIntro(heat) {
     [0, 1, 2].forEach((i) => tl.to(r, { [i]: 1, duration: 1.15, ease: 'expo.out' }, i * 0.16));
     tl.add(() => heat.burst(0), 0.35);
   }
-  tl.to('.hero__side > *', { opacity: 1, y: 0, duration: 0.9, stagger: 0.09, ease: 'power3.out' }, 0.45)
+  charm.drop(tl, 0.4);
+  tl.to('.charm__note', { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 1.3)
     .to('.hero__tag, .hero__hint, .hero__cue', { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 0.7);
   return tl;
 }
@@ -423,9 +427,21 @@ function setupHow() {
   gsap.set(trace, { strokeDasharray: len, strokeDashoffset: len });
   const st = { trigger: '.how__stage', start: 'top 75%', end: 'bottom 55%', scrub: 1 };
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 721px)', () => {
+  const run = () => {
     gsap.to(trace, { strokeDashoffset: 0, ease: 'none', scrollTrigger: st });
     gsap.to('#howEnv', { ease: 'none', scrollTrigger: st, motionPath: { path: '#howPath', align: '#howPath', alignOrigin: [0.5, 0.5], autoRotate: true } });
+  };
+  mm.add('(min-width: 721px)', run);
+  // on a phone the steps stack, so the path runs down through their numbers
+  mm.add('(max-width: 720px)', () => {
+    const svg = $('.how__path'), paths = $$('.how__path path');
+    const keep = { vb: svg.getAttribute('viewBox'), d: paths[0].getAttribute('d') };
+    svg.setAttribute('viewBox', '0 0 100 1000');
+    paths.forEach((p) => p.setAttribute('d', 'M50,0 C92,170 8,330 50,500 S92,830 50,1000'));
+    const l = trace.getTotalLength();
+    gsap.set(trace, { strokeDasharray: l, strokeDashoffset: l });
+    run();
+    return () => { svg.setAttribute('viewBox', keep.vb); paths.forEach((p) => p.setAttribute('d', keep.d)); const L = trace.getTotalLength(); gsap.set(trace, { strokeDasharray: L, strokeDashoffset: L }); };
   });
   gsap.to('.how__lotus', { rotate: 180, ease: 'none', scrollTrigger: { trigger: '.how', start: 'top bottom', end: 'bottom top', scrub: true } });
   $$('.step').forEach((s) => {

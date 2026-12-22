@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#5E1F2D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Yatra+One&display=swap" rel="stylesheet">
 <script>
   /* back from the plans page: a short "opened on arrival" instead of the whole written intro */
   try { if (sessionStorage.getItem('khat-from-plans') || /\/plans\.html/.test(document.referrer)) document.documentElement.classList.add('quick-intro'); sessionStorage.removeItem('khat-from-plans'); } catch (e) {}
@@ -71,20 +71,19 @@
     <div class="hero__fly">
       <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <h1 class="sr">The Khat Society</h1>
-      <aside class="hero__side">
-        <p class="hero__def"><span class="deva" lang="hi">ख़त</span><span><em>khat (n.)</em> — a letter, by hand.</span></p>
-        <p class="hero__lede">An artist-run studio, shop and letter-writing club. Original work for the wall. Letters for the people you keep.</p>
-        <ol class="hero__index">
-          <li><a href="#letter" data-nav><span class="mono">01</span>The letter</a></li>
-          <li><a href="#gallery" data-nav><span class="mono">03</span>The gallery</a></li>
-          <li><a href="#shop" data-nav><span class="mono">05</span>Shop &amp; the Club</a></li>
-          <li><a href="#registry" data-nav><span class="mono">06</span>Join the Registry</a></li>
-        </ol>
-        <div class="hero__postmark" data-postmark aria-hidden="true"></div>
-      </aside>
       <p class="hero__tag mono">Art, post &amp; things worth keeping</p>
       <p class="hero__hint mono" aria-hidden="true">Move across the words to warm the wax</p>
       <div class="hero__cue mono" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </div>
+    <!-- the nimbu-mirchi, hung for luck; it swings in the breeze and when brushed -->
+    <div class="hero__charm" aria-hidden="true">
+      <div class="charm" id="charm">
+        <div class="charm__swing">
+          <i class="charm__thread"></i>
+          <div class="charm__body"><img src="assets/nimbu-mirchi.webp" alt="" width="388" height="688" draggable="false"></div>
+        </div>
+      </div>
+      <p class="charm__note mono"><span class="deva" lang="hi">नज़र न लगे</span><span>for luck · give it a push</span></p>
     </div>
   </div>
 </section>
