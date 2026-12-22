@@ -136,7 +136,9 @@ const writeTl = gsap.timeline({ paused: true, onUpdate() { drawn = this.progress
 strokes.forEach((s, i) => {
   writeTl.to(s.el, { strokeDashoffset: 0, duration: s.t * 0.85, ease: i === strokes.length - 1 ? 'power2.inOut' : 'power1.inOut' }, i ? '+=0.06' : 0.15);
 });
-if (fastIntro) writeTl.timeScale(2.4);
+// the whole loader runs a touch quicker than its timings read (×1.2)
+const LOADER_PACE = 1.2;
+writeTl.timeScale(fastIntro ? 2.4 : LOADER_PACE);
 const written = reduce || quickIntro ? Promise.resolve() : new Promise((res) => writeTl.eventCallback('onComplete', res).play());
 
 Promise.all([preload((p) => { loaded = p; showCount(); }), written]).then(() => {
@@ -188,7 +190,7 @@ function exitLoader(heat) {
   const ring = $('#loaderMark .ka__ring');
   const tl = gsap.timeline();
   gsap.set(mark, { transformPerspective: 900 });
-  if (fastIntro) tl.timeScale(1.8);
+  tl.timeScale(fastIntro ? 1.8 : LOADER_PACE);
   // the ink turns to wax: the blob floods in, the strokes rise as a marigold impression
   tl.to('.loader__meta', { opacity: 0, duration: 0.3 }, 0)
     .to('#waxBlob', { scale: 1.06, duration: 0.55, ease: 'power3.out' }, 0.05)
