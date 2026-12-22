@@ -136,9 +136,10 @@ const writeTl = gsap.timeline({ paused: true, onUpdate() { drawn = this.progress
 strokes.forEach((s, i) => {
   writeTl.to(s.el, { strokeDashoffset: 0, duration: s.t * 0.85, ease: i === strokes.length - 1 ? 'power2.inOut' : 'power1.inOut' }, i ? '+=0.06' : 0.15);
 });
-// the whole loader runs a touch quicker than its timings read (×1.2)
-const LOADER_PACE = 1.2;
-writeTl.timeScale(fastIntro ? 2.4 : LOADER_PACE);
+// the loader runs quicker than its timings read, so the whole thing takes about 4 s:
+// the writing of the क at WRITE_PACE, the seal, coin turn and rising hill at LOADER_PACE
+const WRITE_PACE = 1.9, LOADER_PACE = 1.9;
+writeTl.timeScale(fastIntro ? 4 : WRITE_PACE);
 const written = reduce || quickIntro ? Promise.resolve() : new Promise((res) => writeTl.eventCallback('onComplete', res).play());
 
 Promise.all([preload((p) => { loaded = p; showCount(); }), written]).then(() => {
@@ -190,7 +191,7 @@ function exitLoader(heat) {
   const ring = $('#loaderMark .ka__ring');
   const tl = gsap.timeline();
   gsap.set(mark, { transformPerspective: 900 });
-  tl.timeScale(fastIntro ? 1.8 : LOADER_PACE);
+  tl.timeScale(fastIntro ? 2.6 : LOADER_PACE);
   // the ink turns to wax: the blob floods in, the strokes rise as a marigold impression
   tl.to('.loader__meta', { opacity: 0, duration: 0.3 }, 0)
     .to('#waxBlob', { scale: 1.06, duration: 0.55, ease: 'power3.out' }, 0.05)
@@ -507,7 +508,7 @@ function setupKirti() {
   gsap.set(stamps, { opacity: 0, scale: 1.5 });
   gsap.set('.kirti__sign', { opacity: 0, y: 16 });
 
-  const tl = gsap.timeline({ scrollTrigger: { trigger: '.kirti', start: 'top top', end: '+=200%', pin: stage, scrub: 1, anticipatePin: 1 } });
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '.kirti', start: 'top top', end: '+=110%', pin: stage, scrub: 1, anticipatePin: 1 } });
   tl.to(stamps, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2.2)', stagger: { each: 2.2 / stamps.length } }, 0)
     .to(words, { opacity: 1, duration: 0.3, stagger: 0.16, ease: 'none' }, 1.0);
   // each highlight sweeps once the words under it are inked

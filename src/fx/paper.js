@@ -51,9 +51,17 @@ export function buildStamps(container, hole, asset) {
       const w = cell * (land ? 1.18 : 0.9) * (0.92 + r() * 0.16);
       const h = land ? w * 0.8 : w * 1.22;
       const x = i * cell - cell * 0.35 + (r() - 0.5) * cell * 0.4 + (j % 2) * cell * 0.4;
-      const y = j * cell * 1.15 - cell * 0.4 + (r() - 0.5) * cell * 0.35;
-      // keep the middle clear for her words
-      if (x + w > hx0 && x < hx1 && y + h > hy0 && y < hy1) continue;
+      const y0 = j * cell * 1.15 - cell * 0.4 + (r() - 0.5) * cell * 0.35;
+      // keep the middle clear for her words. Where the note runs nearly edge to edge
+      // (phones) the stamps it would cover slide out to sit snug above or below it,
+      // so both bands fill right up to the note; otherwise they are dropped.
+      let y = y0;
+      if (x + w > hx0 && x < hx1 && y + h > hy0 && y < hy1) {
+        if (hx1 - hx0 < W * 0.8) continue;
+        const up = hy0 - h - 4, down = hy1 + 4;
+        y = (y + h / 2 < (hy0 + hy1) / 2) ? up : down;
+        if (Math.abs(y - y0) > h * 1.1 || y > H || y + h < 0) continue;
+      }
       const el = document.createElement('div');
       el.className = 'pstamp';
       const ink = INKS[Math.floor(r() * INKS.length)];

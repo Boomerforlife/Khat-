@@ -490,13 +490,13 @@ mark{color:inherit;background:linear-gradient(var(--marigold),var(--marigold)) n
   .kf__group a{font-size:11.5px;white-space:nowrap}
   .kf__khat{font-size:38vw}
   /* the hint sits over the tag line; the scroll cue keeps the right corner */
-  .hero__hint{left:20px;bottom:70px;transform:none;font-size:10px}
+  .hero__hint{left:20px;bottom:70px;transform:none;font-size:10px;white-space:normal;max-width:50%;line-height:1.5}
   .hero__cue{right:20px;bottom:24px}
   .hero__cue i{height:28px}
   .hero__tag{bottom:24px;left:20px;max-width:calc(100% - 130px)}
   /* the charm hangs from just under "Society", on the right */
-  .hero__charm{top:calc(var(--wb,50%) - 30px);bottom:96px;right:14px;width:46%}
-  .charm__body{height:min(92%,40vh)}
+  .hero__charm{--bh:min(36vh,calc(100svh - var(--wb,50vh) - 84px));top:0;bottom:auto;height:calc(var(--wb,50vh) + 12px + var(--bh));right:0;width:44%}
+  .charm__body{height:var(--bh)}
   .charm__note{display:none}
   .how__lotus{top:-118px;right:-64px;width:170px;opacity:.28}
   .gcell:last-child{grid-column:span 2}
@@ -504,12 +504,12 @@ mark{color:inherit;background:linear-gradient(var(--marigold),var(--marigold)) n
   .gcard__cap b{font-size:17px;line-height:1.1}
   .gcard__cap i{order:-1;font-size:9.5px}
   .chitthi__postmark{top:76px;width:90px}
-  .chitthi__stamp{width:70px;height:86px;right:20px;bottom:auto;top:178px;padding:7px}
+  .chitthi__stamp{width:70px;height:86px;right:22px;bottom:168px;padding:7px}
   .chitthi__stamp::before{inset:9px}
   .chitthi__stamp span{font-size:22px;margin-top:5px}
   .chitthi__stamp b{font-size:19px}
   .chitthi__stamp i{font-size:10px;margin-bottom:4px}
-  .chitthi__estd{bottom:236px;right:20px;font-size:9.5px}
+  .chitthi__estd{bottom:138px;right:20px;font-size:9.5px}
   .chitthi__tag{top:auto;bottom:170px;font-size:14px}
   /* the post runs down the numbers instead of across them */
   .how__path{width:56px;height:100%}
@@ -529,6 +529,7 @@ mark{color:inherit;background:linear-gradient(var(--marigold),var(--marigold)) n
   .panel.is-open{height:440px}
   .panel__v{writing-mode:horizontal-tb;transform:translateY(-50%);left:52px;top:50%;bottom:auto}
   .q__a p{padding-left:0}
+  .registry em,.registry i{font-style:normal}
 }
 
 /* ==========================================================
