@@ -274,7 +274,9 @@ p{margin:0}
 .step:nth-child(3){margin-top:250px;justify-self:end}
 .step__n{position:relative;z-index:2;width:56px;height:56px;border-radius:50%;border:1px solid var(--brass);background:var(--paper);display:grid;place-items:center;font-family:var(--f-display);font-size:28px;color:var(--maroon)}
 .step p{color:var(--ink-2);font-size:16px}
-.step h3,.step p{background:var(--paper);position:relative;z-index:2;padding-right:8px}
+/* no paper behind the step text: the post's path is laid out around it now, so nothing needs hiding,
+   and a paper box would cut a square out of the lotus behind it */
+.step h3,.step p{position:relative;z-index:2}
 
 /* ==========================================================
    03. THE GALLERY — the whole frame, a piece opens to full size
